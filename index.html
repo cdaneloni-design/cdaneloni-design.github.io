@@ -327,7 +327,12 @@
 
 
     .tile-big-sm { font-size: clamp(2.2rem, 4.4vw, 3.4rem); }
-    .tile-imperial { background: linear-gradient(160deg, #0b1a33 0%, #050506 100%); }
+    .tile-photo { isolation: isolate; }
+    .tile-photo .tile-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .tile-photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.85) 100%); }
+    .tile-photo .tile-coords { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+    .tile-photo .tile-meta { color: #e8e8ed; }
+    .tile-imperial .tile-bg { object-position: 0% 50%; }
     .step-quote { min-height: 0 !important; }
     .step-quote .step-text { grid-column: 1 / -1; position: static !important; max-width: 30ch; }
     .step-quote .step-text p { font-size: clamp(1.7rem, 3.4vw, 2.6rem) !important; color: #fff !important; }
@@ -686,7 +691,8 @@
               <p>I grew up in Arezzo, a small city in Tuscany. My family had clear values around work and responsibility, and those stayed with me. You're expected to put the effort in, take things seriously, and not complain about it. That's just how things were.</p>
             </div>
             <div class="step-media" aria-hidden="true">
-              <div class="tile tile-arezzo">
+              <div class="tile tile-arezzo tile-photo">
+                <img class="tile-bg" src="img/arezzo-piazza-grande-1100.webp" width="880" height="1100" alt="" loading="lazy" decoding="async" />
                 <span class="tile-coords">43.46° N · 11.88° E</span>
                 <div>
                   <div class="tile-big">Arezzo</div>
@@ -729,7 +735,8 @@
               <p>I'm now studying for an MSc in Economics and Strategy for Business at Imperial College London, having started in September 2026. I'm drawn to strategy, investments, and the early stages of building things. I tend to get on with the work rather than talk about it.</p>
             </div>
             <div class="step-media" aria-hidden="true">
-              <div class="tile tile-imperial">
+              <div class="tile tile-imperial tile-photo">
+                <img class="tile-bg" src="img/imperial-college-922.webp" width="737" height="922" alt="" loading="lazy" decoding="async" />
                 <span class="tile-coords">Since September 2026</span>
                 <div>
                   <div class="tile-big tile-big-sm">Imperial College London</div>
