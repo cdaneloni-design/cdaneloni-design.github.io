@@ -9,9 +9,16 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta property="og:title" content="Carlo Daneloni — Strategy, Finance &amp; Growth" />
   <meta property="og:description" content="First Class Honours at Greenwich. MSc at Imperial College London. Strategy, finance, and building things from scratch." />
-  <meta property="og:image" content="og-image-2026.png" />
+  <link rel="canonical" href="https://carlodaneloni.com/" />
+  <meta property="og:url" content="https://carlodaneloni.com/" />
+  <meta property="og:image" content="https://carlodaneloni.com/og-image-2026.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Carlo Daneloni — Strategy, Finance &amp; Growth" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://carlodaneloni.com/og-image-2026.jpg" />
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     /* ==========================================================
        APPLE-STYLE LIGHT DESIGN SYSTEM
@@ -135,10 +142,19 @@
     .nav-burger {
       display: none;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 5px;
       cursor: pointer;
-      padding: 6px;
+      width: 44px; height: 44px;
+      margin-right: -10px;
+      padding: 0;
+      background: none;
+      border: 0;
+      border-radius: 10px;
+      color: inherit;
     }
+    .nav-burger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .nav-burger span { width: 20px; height: 1.5px; background: var(--text); border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
     .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
     .nav-burger.open span:nth-child(2) { opacity: 0; }
@@ -200,17 +216,17 @@
     /* ==========================================================
        REVEAL ANIMATIONS
     ========================================================== */
-    .reveal {
+    .js .reveal {
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
     }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
     .reveal.d1 { transition-delay: 0.08s; }
     .reveal.d2 { transition-delay: 0.16s; }
     .reveal.d3 { transition-delay: 0.24s; }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
       html { scroll-behavior: auto; }
     }
 
@@ -602,7 +618,8 @@
       position: absolute;
       top: calc(50% - 1.4rem);
       transform: translateY(-50%);
-      width: 30px; height: 30px;
+      width: 44px; height: 44px;
+      padding: 0;
       border-radius: 50%;
       background: rgba(255,255,255,0.85);
       backdrop-filter: blur(8px);
@@ -613,7 +630,9 @@
       justify-content: center;
       cursor: pointer;
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 1.25rem;
+      line-height: 1;
+      font-family: inherit;
       z-index: 2;
       transition: background 0.2s, transform 0.15s;
     }
@@ -622,20 +641,30 @@
     .about-photo-nav.next { right: 0.6rem; }
     .about-photo-dots {
       position: absolute;
-      top: 0.7rem; left: 50%;
+      top: 0.2rem; left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 0.35rem;
+      gap: 0;
       z-index: 2;
     }
     .about-photo-dot {
-      width: 6px; height: 6px;
+      width: 28px; height: 28px;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-photo-dot::before {
+      content: '';
+      width: 8px; height: 8px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.6);
-      border: 1px solid rgba(0,0,0,0.15);
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(0,0,0,0.2);
       transition: background 0.2s, transform 0.2s;
     }
-    .about-photo-dot.active { background: var(--accent); border-color: var(--accent); transform: scale(1.2); }
+    .about-photo-dot.active::before { background: var(--accent); border-color: var(--accent); transform: scale(1.2); }
+    .about-photo-nav:focus-visible, .about-photo-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .current-badge {
       background: var(--grad-soft);
       border: 1px solid rgba(0,113,227,0.18);
@@ -785,8 +814,8 @@
       transition: border-color 0.3s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
       box-shadow: 0 0 0 4px var(--role-tint, transparent);
     }
-    .timeline-item.reveal .timeline-dot { transform: scale(0.5); }
-    .timeline-item.reveal.visible .timeline-dot { transform: scale(1); }
+    .js .timeline-item.reveal .timeline-dot { transform: scale(0.5); }
+    .js .timeline-item.reveal.visible .timeline-dot { transform: scale(1); }
     .timeline-item:hover .timeline-dot { transform: scale(1.15); box-shadow: 0 0 0 7px var(--role-tint, transparent); }
     .timeline-dot.current {
       background: var(--role-c, var(--accent));
@@ -1011,6 +1040,10 @@
     .award-panel-inner { padding: 0 0.9rem; }
     .award-card.collapsible.open .award-panel-inner { padding: 1.1rem 0.9rem 0.8rem; }
     .award-panel-inner .award-icon { margin-bottom: 0.5rem; }
+    .award-caption { padding: 0.9rem 0.6rem 0.2rem; }
+    .award-caption .award-title { margin: 0 0 0.25rem; }
+    .award-caption .award-org { margin-bottom: 0; }
+    .award-caption .award-when { color: var(--muted); font-weight: 400; }
 
     /* multi-photo gallery inside an award card */
     .award-gallery {
@@ -1441,6 +1474,9 @@
       .contact-actions { flex-direction: column; align-items: center; }
       .about-photo-slide img { height: 300px; }
     }
+    @media print {
+      .js .reveal { opacity: 1 !important; transform: none !important; }
+    }
   </style>
 </head>
 
@@ -1460,9 +1496,9 @@
       <li><button class="nav-kbd" onclick="openPalette()" aria-label="Open quick search"><kbd>⌘</kbd><kbd>K</kbd></button></li>
       <li><a href="#contact" class="nav-cta">Say hi</a></li>
     </ul>
-    <div class="nav-burger" id="burger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </div>
+    <button type="button" class="nav-burger" id="burger" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
   </nav>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about" onclick="toggleMenu()">About</a>
@@ -1480,17 +1516,16 @@
 
     <div class="hero-text">
       <div class="hero-eyebrow reveal">
-        Strategy <span class="hero-dot"></span> Finance <span class="hero-dot"></span> Imperial College
+        Strategy <span class="hero-dot"></span> Finance <span class="hero-dot"></span> Growth
       </div>
 
       <h1 class="hero-name reveal d1">
-        Strategy, Finance<br>
-        &amp; <span class="grad">Growth.</span>
+        Carlo <span class="grad">Daneloni</span>
       </h1>
 
-      <div class="hero-rotator reveal d2">
-        <span id="rotator"></span><span class="cursor"></span>
-      </div>
+      <p class="hero-rotator reveal d2">
+        Incoming JPMorgan Global Finance &amp; Business Management Intern, summer 2027.
+      </p>
 
       <p class="hero-desc reveal d2">
         From Arezzo, Italy. First Class Honours in International Business at Greenwich.
@@ -1519,11 +1554,11 @@
 
     <div class="hero-photo-wrap reveal d2">
       <div class="hero-photo-glow"></div>
-      <div class="hero-photo"><img src="embassy-portrait.jpg" alt="Carlo Daneloni" /></div>
+      <div class="hero-photo"><img src="portrait.jpg" alt="Carlo Daneloni in a navy suit" width="1050" height="1400" fetchpriority="high" /></div>
       <div class="float-chip c1">🎓 <span>First Class Honours<span class="sub">University of Greenwich</span></span></div>
       <div class="float-chip c2">🏛️ <span>Imperial College<span class="sub">MSc — since Sep 2026</span></span></div>
       <div class="float-chip c4">💼 <span>Incoming JPMorgan<span class="sub">Global Finance Intern &middot; 2027</span></span></div>
-      <div class="float-chip c3">🏆 <span>2× Competition Winner<span class="sub">Back-to-back titles</span></span></div>
+      <div class="float-chip c3">🏆 <span>Back-to-back Winner<span class="sub">Global Business Simulation</span></span></div>
     </div>
 
     <div class="scroll-hint">Scroll</div>
@@ -1533,9 +1568,9 @@
   <!-- STATS -->
   <section id="stats">
     <div class="stats-grid">
-      <div class="stat-card reveal"><div class="stat-num" data-count="10000" data-prefix="£">£0</div><div class="stat-label">Grant funding secured</div></div>
-      <div class="stat-card reveal d1"><div class="stat-num" data-count="2" data-suffix="×">0</div><div class="stat-label">Business competitions won</div></div>
-      <div class="stat-card reveal d2"><div class="stat-num" data-count="3">0</div><div class="stat-label">Languages spoken</div></div>
+      <div class="stat-card reveal"><div class="stat-num" data-count="10000" data-prefix="£">£10,000</div><div class="stat-label">Grant funding secured</div></div>
+      <div class="stat-card reveal d1"><div class="stat-num" data-count="3">3</div><div class="stat-label">Competition wins</div></div>
+      <div class="stat-card reveal d2"><div class="stat-num" data-count="4">4</div><div class="stat-label">Languages spoken</div></div>
     </div>
   </section>
 
@@ -1561,9 +1596,10 @@
           </p>
           <p>
             I moved to London to study international business at the University of Greenwich. I graduated
-            with a First Class Honours. While I was there, I co-founded two student societies, led a real
-            market entry for a food-tech startup, won two business competitions back-to-back, and delivered
-            a full consultancy project for Enterprise Mobility.
+            with a First Class Honours. While I was there, I co-founded the International Business Society, was
+            Vice-President of the Italian Society, led a real market entry for a food-tech startup, won the
+            Global Business Simulation two years running, and delivered a full consultancy project for
+            Enterprise Mobility.
           </p>
           <p>
             I'm now studying for an MSc in Economics and Strategy for Business at Imperial College London,
@@ -1627,23 +1663,20 @@
 
       <div class="about-card about-photo about-photo-full reveal">
         <div class="about-photo-dots" id="aboutPhotoDots"></div>
-        <div class="about-photo-nav prev" id="aboutPhotoPrev" aria-label="Previous photo">&#8249;</div>
-        <div class="about-photo-nav next" id="aboutPhotoNext" aria-label="Next photo">&#8250;</div>
+        <button type="button" class="about-photo-nav prev" id="aboutPhotoPrev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" class="about-photo-nav next" id="aboutPhotoNext" aria-label="Next photo">&#8250;</button>
         <div class="about-photo-track" id="aboutPhotoTrack">
           <div class="about-photo-slide">
-            <img src="about-iflytek.jpg" alt="Carlo visiting iFLYTEK headquarters in China" loading="lazy" />
+            <img src="about-iflytek.jpg" alt="Carlo visiting iFLYTEK headquarters in China" width="1000" height="1333" loading="lazy" />
           </div>
           <div class="about-photo-slide">
-            <img src="embassy-speaking.jpg" alt="Speaking at the Chinese Embassy in London" loading="lazy" />
+            <img src="about-italian-embassy.jpg" alt="Carlo with two friends at an Italian Embassy reception" width="1200" height="1600" loading="lazy" />
           </div>
           <div class="about-photo-slide">
-            <img src="embassy-cctv-interview.jpg" alt="Interviewed live by CCTV at the Chinese Embassy" loading="lazy" />
-          </div>
-          <div class="about-photo-slide">
-            <img src="embassy-ambassador.jpg" alt="With the Chinese Ambassador at the Embassy reception" loading="lazy" />
+            <img src="about-london-tube.jpg" alt="Carlo on the London Underground" width="1000" height="1776" loading="lazy" />
           </div>
         </div>
-        <div class="about-photo-caption" id="aboutPhotoCaption">Visiting iFLYTEK's headquarters &mdash; China study tour, June 2026.</div>
+        <div class="about-photo-caption" id="aboutPhotoCaption" aria-live="polite">Visiting iFLYTEK's headquarters &mdash; China study tour, June 2026.</div>
       </div>
     </div>
   </section>
@@ -1829,7 +1862,7 @@
           <div class="edu-school">University of Greenwich</div>
           <div class="edu-degree">BA International Business</div>
           <div class="edu-date">Sep 2023 &ndash; Apr 2026 &sdot; London, UK</div>
-          <div class="edu-note">Graduated with a First. Won two consultancy competitions and co-founded two student societies during this time. Greenwich Business School.</div>
+          <div class="edu-note">Graduated with a First. Won the Global Business Simulation twice and Champions of Consultancy, and co-founded the International Business Society. Greenwich Business School.</div>
           <div class="edu-docs">
             <a href="greenwich-degree-certificate.pdf" target="_blank" rel="noopener" class="edu-doc-btn">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
@@ -1896,11 +1929,12 @@
   <div class="award-photo real"><img src="award-champions-consultancy.jpg" alt="Champions of Consultancy certificate" loading="lazy" /></div>
             <span class="award-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </div>
+          <div class="award-caption">
+            <h3 class="award-title">Champions of Consultancy</h3>
+            <div class="award-org">University of Greenwich &middot; <span class="award-when">2026</span></div>
+          </div>
           <div class="award-panel"><div class="award-panel-inner">
           <div class="award-icon">&#127942;</div>
-          <div class="award-title">Champions of Consultancy</div>
-          <div class="award-org">University of Greenwich</div>
-          <div class="award-date">2026</div>
           <div class="award-body">My team, Northstar Consultancy, won best business solution. Two rounds, 20 competing teams. We impressed the owner of Rivendell Real Estate in Round 1, then won the live audience vote in the final.</div>
           </div></div>
         </div>
@@ -1910,39 +1944,42 @@
   <div class="award-photo real"><img src="award-star-of-the-future.jpg" alt="Star of the Future certificate" loading="lazy" /></div>
             <span class="award-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </div>
+          <div class="award-caption">
+            <h3 class="award-title">Star of the Future</h3>
+            <div class="award-org">Greenwich Business School &middot; <span class="award-when">January 28, 2026</span></div>
+          </div>
           <div class="award-panel"><div class="award-panel-inner">
           <div class="award-icon">&#127881;</div>
-          <div class="award-title">Star of the Future</div>
-          <div class="award-org">Greenwich Business School</div>
-          <div class="award-date">January 28, 2026</div>
           <div class="award-body">Certificate of Recognition awarded by Karen Brickman, Head of School, for outstanding academic performance and contribution within the Business School.</div>
           </div></div>
         </div>
 
         <div class="award-card collapsible tilt reveal d2" role="button" tabindex="0" aria-expanded="false">
           <div class="award-face">
-  <div class="award-photo real"><img src="award-business-simulation-2026.jpg" alt="Winner Business Simulation 2026 certificate" loading="lazy" /></div>
+  <div class="award-photo real"><img src="award-business-simulation-2026.jpg" alt="Global Business Simulation 2025/26 winner certificate" loading="lazy" /></div>
             <span class="award-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </div>
+          <div class="award-caption">
+            <h3 class="award-title">1st Place, Global Business Simulation 2025/26</h3>
+            <div class="award-org">University of Greenwich &amp; Edumundo &middot; <span class="award-when">February 4, 2026</span></div>
           </div>
           <div class="award-panel"><div class="award-panel-inner">
           <div class="award-icon">&#127758;</div>
-          <div class="award-title">Winner, Global Business Simulation</div>
-          <div class="award-org">University of Greenwich &amp; Edumundo</div>
-          <div class="award-date">February 4, 2026</div>
           <div class="award-body">My team APEX Strategy won back-to-back. Finished first with a stock price of 136.90, beating seven teams. Two years, two wins.</div>
           </div></div>
         </div>
 
         <div class="award-card collapsible tilt reveal" role="button" tabindex="0" aria-expanded="false">
           <div class="award-face">
-  <div class="award-photo real"><img src="award-global-simulation-game.jpg" alt="Winner Global Simulation Game certificate" loading="lazy" /></div>
+  <div class="award-photo real"><img src="award-global-simulation-game.jpg" alt="Global Business Simulation 2024/25 winner certificate" loading="lazy" /></div>
             <span class="award-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </div>
+          <div class="award-caption">
+            <h3 class="award-title">1st Place, Global Business Simulation 2024/25</h3>
+            <div class="award-org">Greenwich Business School &middot; <span class="award-when">2024 &ndash; 2025</span></div>
           </div>
           <div class="award-panel"><div class="award-panel-inner">
           <div class="award-icon">&#127891;</div>
-          <div class="award-title">Winner, Global Simulation Game</div>
-          <div class="award-org">Greenwich Business School &mdash; APEX Strategy</div>
-          <div class="award-date">2024 &ndash; 2025</div>
           <div class="award-body">First win with APEX Strategy the year before. Defended the title in 2025/26.</div>
           </div></div>
         </div>
@@ -1955,11 +1992,12 @@
           </div>
             <span class="award-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </div>
+          <div class="award-caption">
+            <h3 class="award-title">Chinese Government Mobility Programme</h3>
+            <div class="award-org">UIBE Beijing &amp; Shandong University &middot; <span class="award-when">June 2026</span></div>
+          </div>
           <div class="award-panel"><div class="award-panel-inner">
           <div class="award-icon">&#127982;</div>
-          <div class="award-title">Chinese Government Mobility Programme</div>
-          <div class="award-org">UIBE Beijing &amp; Shandong University</div>
-          <div class="award-date">June 2026</div>
           <div class="award-body">Selected for a fully funded two-week programme. UIBE Beijing (June 1&ndash;7) and Shandong University (June 7&ndash;14).</div>
           </div></div>
         </div>
@@ -1974,11 +2012,12 @@
           </div>
             <span class="award-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </div>
+          <div class="award-caption">
+            <h3 class="award-title">Co-Founder, International Business Society</h3>
+            <div class="award-org">University of Greenwich &middot; <span class="award-when">2024 &ndash; 2026</span></div>
+          </div>
           <div class="award-panel"><div class="award-panel-inner">
           <div class="award-icon">&#129309;</div>
-          <div class="award-title">Co-Founder, Two Student Societies</div>
-          <div class="award-org">University of Greenwich</div>
-          <div class="award-date">2023 &ndash; 2026</div>
           <div class="award-body">Founded and grew the International Business Society to 200&ndash;300 members (Co-President), driving a 180% increase in event attendance and leading the flagship annual employability event (250+ attendees, 16 industry panellists). As Vice-President of the Italian Society, organised 13 cultural and professional events (40&ndash;80 attendees each) promoting Italian culture and investment opportunities.</div>
           </div></div>
         </div>
@@ -2040,7 +2079,7 @@
             <img src="project-feedeat.jpg" alt="Feedeat" loading="lazy" />
           </div>
           <div class="project-body">
-            <div class="project-type">Market Entry &mdash; 2024/25</div>
+            <div class="project-type">Market Entry &mdash; 2024&ndash;26</div>
             <div class="project-title">FeedEat &mdash; UK Launch</div>
             <div class="project-tags">
               <span class="project-tag">Go-to-Market</span>
@@ -2140,10 +2179,24 @@
   <script>
 
     /* ============ NAV ============ */
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-      document.getElementById('burger').classList.toggle('open');
+    function toggleMenu(force) {
+      var menu = document.getElementById('mobileMenu');
+      var burger = document.getElementById('burger');
+      var open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+      menu.classList.toggle('open', open);
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && document.getElementById('mobileMenu').classList.contains('open')) {
+        toggleMenu(false);
+        document.getElementById('burger').focus();
+      }
+    });
+    window.matchMedia('(min-width: 769px)').addEventListener('change', function(m) {
+      if (m.matches) toggleMenu(false);
+    });
 
     var nav = document.getElementById('nav');
     var progress = document.getElementById('progress');
@@ -2211,6 +2264,7 @@
 
     /* ============ ANIMATED COUNTERS ============ */
     (function() {
+      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
       var nums = document.querySelectorAll('.stat-num');
       function animate(el) {
         var target = parseInt(el.getAttribute('data-count'), 10);
@@ -2235,37 +2289,6 @@
         });
       }, { threshold: 0.5 });
       nums.forEach(function(el) { io.observe(el); });
-    })();
-
-    /* ============ HERO TYPING ROTATOR ============ */
-    (function() {
-      var el = document.getElementById('rotator');
-      if (!el) return;
-      var phrases = [
-        'Incoming JPMorgan Global Finance Intern.',
-        'Strategy & consulting.',
-        'Finance & investment analysis.',
-        'Market entry & go-to-market.',
-        'Fundraising & venture capital.',
-        'Building things from scratch.'
-      ];
-      var pi = 0, ci = 0, deleting = false;
-      function tick() {
-        var phrase = phrases[pi];
-        if (!deleting) {
-          ci++;
-          el.textContent = phrase.slice(0, ci);
-          if (ci === phrase.length) { deleting = true; setTimeout(tick, 2000); return; }
-          setTimeout(tick, 55 + Math.random() * 45);
-        } else {
-          ci--;
-          el.textContent = phrase.slice(0, ci);
-          if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 350); return; }
-          setTimeout(tick, 28);
-        }
-      }
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { el.textContent = phrases[0]; } else { setTimeout(tick, 600); }
     })();
 
     /* ============ 3D TILT ON CARDS ============ */
@@ -2311,14 +2334,16 @@
       if (!track) return;
       var captions = [
         'Visiting iFLYTEK\'s headquarters — China study tour, June 2026.',
-        'Speaking at the Chinese Embassy in London, alongside Jo Johnson and the Chinese Ambassador.',
-        'Interviewed live by CCTV about my experience in China.',
-        'With the Chinese Ambassador at the Embassy reception, London.'
+        'At an Italian Embassy reception.',
+        'On the Underground — London has been home since 2022.'
       ];
       var slides = track.querySelectorAll('.about-photo-slide');
       captions.forEach(function(c, i) {
-        var dot = document.createElement('div');
+        var dot = document.createElement('button');
+        dot.type = 'button';
         dot.className = 'about-photo-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Show photo ' + (i + 1) + ' of ' + captions.length);
+        if (i === 0) dot.setAttribute('aria-current', 'true');
         dot.addEventListener('click', function() {
           track.scrollTo({ left: track.clientWidth * i, behavior: 'smooth' });
         });
@@ -2329,7 +2354,10 @@
         var idx = Math.round(track.scrollLeft / track.clientWidth);
         idx = Math.max(0, Math.min(idx, captions.length - 1));
         captionEl.textContent = captions[idx];
-        dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+        dots.forEach(function(d, i) {
+          d.classList.toggle('active', i === idx);
+          if (i === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
       }
       track.addEventListener('scroll', function() {
         window.requestAnimationFrame(updateActive);
