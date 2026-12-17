@@ -327,6 +327,10 @@
 
 
     .tile-big-sm { font-size: clamp(2.2rem, 4.4vw, 3.4rem); }
+    :root { --hl-dark: #9ccbff; --name-dark: #e2c58f; }
+    mark.hl { background: linear-gradient(transparent 58%, rgba(0,113,227,0.13) 58%); color: inherit; font-weight: 600; padding: 0 0.08em; border-radius: 2px; }
+    .dark mark.hl, .hero mark.hl { background: none; color: var(--hl-dark); padding: 0; }
+    .tile-farm .tile-bg { object-position: 50% 40%; }
     .tile-photo { isolation: isolate; }
     .tile-photo .tile-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
     .tile-photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.85) 100%); }
@@ -410,7 +414,7 @@
       .reel-live .exp-head > div { display: flex; align-items: flex-end; gap: 2.5rem; }
       .reel-live .exp-head .h2 { flex: none; }
       .reel-live .exp-head .lede { max-width: 42ch; margin-top: 0; padding-bottom: 0.35rem; }
-      .reel-live .reel { align-items: flex-start; }
+      .reel-live .reel { align-items: stretch; padding-right: 30vw; }
       .chapter.reel-live { padding-top: calc(var(--nav-h) + 1.75rem); padding-bottom: 2rem; }
       .reel-live .h2 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
       .reel-live .lede { margin-top: 0.6rem; font-size: 1.05rem; }
@@ -480,12 +484,12 @@
     .award-body { padding-bottom: 0.9rem !important; }
     .quotes { margin-top: clamp(2.5rem, 6vw, 4rem); margin-bottom: clamp(3rem, 7vw, 5rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .quote { padding: clamp(1.8rem, 3.5vw, 2.6rem); border-radius: var(--radius); background: linear-gradient(160deg, #0d1626 0%, #08090c 100%); box-shadow: 0 0 0 1px rgba(41,151,255,0.22); }
-    .quote mark { background: none; color: var(--accent-dark); }
-    .quote .cred { color: var(--accent-dark); font-weight: 600; }
+    .quote mark { background: none; color: var(--hl-dark); }
+    .quote .cred { color: var(--name-dark); font-weight: 600; }
     .quote footer { padding-top: 1.1rem; border-top: 1px solid rgba(41,151,255,0.22); }
     .quote p { font-size: clamp(1.45rem, 2.6vw, 2.05rem); line-height: 1.35; letter-spacing: -0.02em; font-weight: 600; color: #fff; text-wrap: pretty; }
     .quote footer { margin-top: 1.1rem; font-size: 0.95rem; color: var(--on-dark-muted); }
-    .quote footer strong { color: var(--accent-dark); font-size: 1.15rem; font-weight: 700; display: block; margin-bottom: 0.2rem; }
+    .quote footer strong { color: var(--name-dark); font-size: 1.15rem; font-weight: 700; display: block; margin-bottom: 0.2rem; }
 
     .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; overflow: visible; }
     .lightbox::backdrop { background: rgba(0,0,0,0.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -688,7 +692,7 @@
           <div class="step">
             <div class="step-text">
               <span class="step-kicker-place">Arezzo, Tuscany</span>
-              <p>I grew up in Arezzo, a small city in Tuscany. My family had clear values around work and responsibility, and those stayed with me. You're expected to put the effort in, take things seriously, and not complain about it. That's just how things were.</p>
+              <p>I grew up in Arezzo, a small city in Tuscany. My family had <mark class="hl">clear values around work and responsibility</mark>, and those stayed with me. You're expected to put the effort in, take things seriously, and not complain about it. That's just how things were.</p>
             </div>
             <div class="step-media" aria-hidden="true">
               <div class="tile tile-arezzo tile-photo">
@@ -705,10 +709,11 @@
           <div class="step">
             <div class="step-text">
               <span class="step-kicker-place">Summer 2021</span>
-              <p>One summer, before university, I spent two months working on a farm outside Arezzo with a local farmer. Early starts, long hours, physical work. No shortcuts, no exceptions. It was one of the most grounding experiences I've had. You come away with a different understanding of the value of money, and a genuine respect for people who do that kind of work every day.</p>
+              <p>One summer, before university, I spent two months working on a farm outside Arezzo with a local farmer. Early starts, long hours, physical work. No shortcuts, no exceptions. It was <mark class="hl">one of the most grounding experiences I've had</mark>. You come away with a different understanding of the value of money, and a genuine respect for people who do that kind of work every day.</p>
             </div>
             <div class="step-media" aria-hidden="true">
-              <div class="tile">
+              <div class="tile tile-farm tile-photo">
+                <img class="tile-bg" src="img/farm-arezzo-1100.webp" width="880" height="1100" alt="" loading="lazy" decoding="async" />
                 <span class="tile-coords">Farm outside Arezzo</span>
                 <div>
                   <div class="tile-big">Two months on a farm</div>
@@ -721,7 +726,7 @@
           <div class="step">
             <div class="step-text">
               <span class="step-kicker-place">London, University of Greenwich</span>
-              <p>I moved to London to study international business at the University of Greenwich. I graduated with a First Class Honours. While I was there, I co-founded the International Business Society, was Vice-President of the Italian Society, led a real market entry for a food-tech startup, won the Global Business Simulation two years running, and delivered a full consultancy project for Enterprise Mobility.</p>
+              <p>I moved to London to study international business at the University of Greenwich. I graduated with a <mark class="hl">First Class Honours</mark>. While I was there, I <mark class="hl">co-founded the International Business Society</mark>, was Vice-President of the Italian Society, led a real market entry for a food-tech startup, <mark class="hl">won the Global Business Simulation two years running</mark>, and delivered a full consultancy project for Enterprise Mobility.</p>
             </div>
             <figure class="step-media">
               <img src="img/society-1-1000.webp" width="1000" height="562" alt="Student society event with a full audience" loading="lazy" decoding="async" />
@@ -732,7 +737,7 @@
           <div class="step">
             <div class="step-text">
               <span class="step-kicker-place">Imperial College London</span>
-              <p>I'm now studying for an MSc in Economics and Strategy for Business at Imperial College London, having started in September 2026. I'm drawn to strategy, investments, and the early stages of building things. I tend to get on with the work rather than talk about it.</p>
+              <p>I'm now studying for an <mark class="hl">MSc in Economics and Strategy for Business</mark> at Imperial College London, having started in September 2026. I'm drawn to <mark class="hl">strategy, investments, and the early stages of building things</mark>. I tend to get on with the work rather than talk about it.</p>
             </div>
             <div class="step-media" aria-hidden="true">
               <div class="tile tile-imperial tile-photo">
@@ -840,7 +845,7 @@
             <h3 class="role-title">Quality Control Worker</h3>
             <p class="role-org">Promode SRL — Arezzo, Italy</p>
             <div class="role-body">
-              <p>Mandatory work placement after high school. I worked in quality control at this goldsmith company in Arezzo, checking products and making sure standards were met.</p>
+              <p>Mandatory work placement after high school. I worked in <mark class="hl">quality control</mark> at this goldsmith company in Arezzo, checking products and making sure standards were met.</p>
             </div>
             <ul class="role-tags"><li>Quality Control</li><li>Goldsmith</li><li>Arezzo</li></ul>
           </li>
@@ -854,7 +859,7 @@
             <p class="role-org">Local Farm — Arezzo, Italy</p>
             <div class="role-result"><b>Two months</b><span>on a farm outside Arezzo before university</span></div>
             <div class="role-body">
-              <p>Two months on a farm outside Arezzo before university. Early starts, long hours, physical work. No shortcuts. One of the most grounding things I've done. You come away understanding the real value of work.</p>
+              <p>Two months on a farm outside Arezzo before university. Early starts, long hours, physical work. No shortcuts. One of the most grounding things I've done. You come away <mark class="hl">understanding the real value of work</mark>.</p>
             </div>
           </li>
 
@@ -867,7 +872,7 @@
             <p class="role-org">Il Borro Relais &amp; Châteaux — Florence, Italy</p>
             <div class="role-result"><b>Up to 300 guests daily</b><span>40–80 covers per shift</span></div>
             <div class="role-body">
-              <p>Developed relationships with guests through front-of-house, concierge, and F&amp;B operations at a five-star Relais &amp; Châteaux estate, serving up to 300 guests daily (40–80 covers per shift) as part of a multilingual, high-pressure operations team.</p>
+              <p>Developed relationships with guests through front-of-house, concierge, and F&amp;B operations at a five-star Relais &amp; Châteaux estate, <mark class="hl">serving up to 300 guests daily</mark> (40–80 covers per shift) as part of a multilingual, high-pressure operations team.</p>
             </div>
             <ul class="role-tags"><li>Guest Relations</li><li>Luxury Hospitality</li><li>Ferragamo Group</li></ul>
           </li>
@@ -881,8 +886,8 @@
             <p class="role-org">FeedEat</p>
             <div class="role-result"><b>10 pitches → 3 clients</b><span>London restaurants converted to paying clients</span></div>
             <div class="role-body">
-              <p>Led the UK launch of an Italian food-tech startup building digital menus for luxury restaurants, executing commercial outreach against founder-set targets of £50,000 revenue and 100 new accounts, and building the tracking dashboard and weekly reporting cadence used to monitor progress.</p>
-              <p>Pitched the product to 10 target restaurants across London, converting 3 into paying clients; recorded pitches with Wispr Flow and used AI to analyse what drove purchase or rejection, informing the founders' investment priorities.</p>
+              <p><mark class="hl">Led the UK launch of an Italian food-tech startup</mark> building digital menus for luxury restaurants, executing commercial outreach against founder-set targets of £50,000 revenue and 100 new accounts, and building the tracking dashboard and weekly reporting cadence used to monitor progress.</p>
+              <p>Pitched the product to 10 target restaurants across London, <mark class="hl">converting 3 into paying clients</mark>; recorded pitches with Wispr Flow and used AI to analyse what drove purchase or rejection, informing the founders' investment priorities.</p>
             </div>
             <ul class="role-tags"><li>Go-to-Market</li><li>Business Development</li><li>Food Tech</li></ul>
             <a class="text-link" href="https://feedeat.co.uk" target="_blank" rel="noopener">Visit FeedEat <span class="visually-hidden">(opens in a new tab)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
@@ -897,8 +902,8 @@
             <p class="role-org">Female Archetypes</p>
             <div class="role-result"><b>£10,000 secured</b><span>Grant award, plus a database of 48 funding prospects</span></div>
             <div class="role-body">
-              <p>Secured a £10,000 award for the organisation by independently leading the end-to-end grant application and proposal process, scoring each draft against a rubric built from the funder's criteria using AI.</p>
-              <p>Mapped the funding landscape across VC firms, private equity funds, grant bodies, and angel investor networks, building a structured investor-targeting database of 48 funding prospects underpinning the fundraising strategy.</p>
+              <p><mark class="hl">Secured a £10,000 award</mark> for the organisation by independently leading the end-to-end grant application and proposal process, scoring each draft against a rubric built from the funder's criteria using AI.</p>
+              <p>Mapped the funding landscape across VC firms, private equity funds, grant bodies, and angel investor networks, building a structured investor-targeting database of <mark class="hl">48 funding prospects</mark> underpinning the fundraising strategy.</p>
             </div>
             <ul class="role-tags"><li>Fundraising</li><li>Grant Writing</li></ul>
           </li>
@@ -912,8 +917,8 @@
             <p class="role-org">Blackmont Consulting</p>
             <div class="role-result"><b>₹50–52 crore</b><span>Digitalisation opportunity identified (1 crore = 10 million rupees)</span></div>
             <div class="role-body">
-              <p>Built a market-sizing model and ran a McKinsey 7S organisational diagnostic for an India-based specialty chemicals manufacturer, benchmarking six B2B digital platforms (using LLM-assisted data extraction verified against primary sources) and mapping the customer digital journey into a phased transformation roadmap spanning cloud, automation, and AI.</p>
-              <p>Identified a ₹50–52 crore digitalisation opportunity by sizing the addressable market and modelling three costed transformation scenarios, against a ₹8–10 crore pre-digital baseline.</p>
+              <p>Built a market-sizing model and ran a <mark class="hl">McKinsey 7S organisational diagnostic</mark> for an India-based specialty chemicals manufacturer, benchmarking six B2B digital platforms (using LLM-assisted data extraction verified against primary sources) and mapping the customer digital journey into a phased transformation roadmap spanning cloud, automation, and AI.</p>
+              <p>Identified a <mark class="hl">₹50–52 crore digitalisation opportunity</mark> by sizing the addressable market and modelling three costed transformation scenarios, against a ₹8–10 crore pre-digital baseline.</p>
             </div>
             <ul class="role-tags"><li>Strategy</li><li>Market Sizing</li><li>7S Diagnostic</li></ul>
           </li>
@@ -926,7 +931,7 @@
             <h3 class="role-title">Global Finance &amp; Business Management Intern <span class="badge">Incoming</span></h3>
             <p class="role-org">JPMorgan Chase &amp; Co — London, UK</p>
             <div class="role-body">
-              <p>Joining JPMorgan Chase &amp; Co in London in summer 2027 as a Global Finance &amp; Business Management Intern.</p>
+              <p>Joining JPMorgan Chase &amp; Co in London in <mark class="hl">summer 2027</mark> as a Global Finance &amp; Business Management Intern.</p>
             </div>
             <ul class="role-tags"><li>Finance</li><li>Business Management</li><li>London</li></ul>
           </li>
@@ -1438,7 +1443,7 @@
         var tallest = 0;
         roles.forEach(function (r) { tallest = Math.max(tallest, r.getBoundingClientRect().bottom - section.getBoundingClientRect().top); });
         if (tallest > window.innerHeight - 12) { section.classList.remove('reel-live'); return; }
-        function dist() { return Math.max(0, reel.scrollWidth - viewport.clientWidth + 8); }
+        function dist() { return Math.max(0, reel.scrollWidth - viewport.clientWidth); }
         var tween = gsap.to(reel, {
           x: function () { return -dist(); }, ease: 'none',
           scrollTrigger: {
