@@ -48,6 +48,15 @@
       --nav-h: 52px;
       --pad: clamp(1.25rem, 5vw, 4rem);
       --max: 1180px;
+      --t-display: clamp(3rem, 7.5vw, 5.5rem);
+      --t-h2: clamp(2.2rem, 4.8vw, 3.75rem);
+      --t-h3: clamp(1.3rem, 2vw, 1.6rem);
+      --t-h3-lg: clamp(1.6rem, 2.8vw, 2.1rem);
+      --t-figure: clamp(2.6rem, 5.5vw, 4.25rem);
+      --t-lead: clamp(1.15rem, 1.6vw, 1.35rem);
+      --t-body: 1.0625rem;
+      --t-small: 0.9rem;
+      --t-micro: 0.8rem;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -92,7 +101,7 @@
     .chapter.dark-2 { background: var(--ink-2); color: var(--on-dark); }
 
     .h2 {
-      font-size: clamp(2.4rem, 6.2vw, 4.75rem);
+      font-size: var(--t-h2);
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 1.04;
@@ -101,7 +110,7 @@
     }
     .lede {
       margin-top: 1.4rem;
-      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-size: var(--t-lead);
       line-height: 1.5;
       color: var(--muted);
       max-width: 46ch;
@@ -112,7 +121,7 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
       min-height: 48px; padding: 0 1.45rem; border-radius: 999px;
-      font-size: 1rem; font-weight: 500; letter-spacing: -0.01em;
+      font-size: var(--t-body); font-weight: 500; letter-spacing: -0.01em;
       border: 1px solid transparent; cursor: pointer;
       transition: background-color .2s, color .2s, border-color .2s, transform .2s var(--ease-out);
     }
@@ -152,14 +161,14 @@
     .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
     .nav-links a {
       display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem;
-      font-size: 0.86rem; color: inherit; opacity: 0.78; transition: opacity .2s;
+      font-size: var(--t-small); color: inherit; opacity: 0.78; transition: opacity .2s;
     }
     .nav-links a:hover, .nav-links a[aria-current="true"] { opacity: 1; }
     .nav-links a[aria-current="true"] { font-weight: 600; }
     .nav-cta {
       display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.95rem; margin-left: 0.4rem;
       border-radius: 999px; background: var(--accent); color: #fff !important; opacity: 1 !important;
-      font-size: 0.84rem; font-weight: 500;
+      font-size: var(--t-small); font-weight: 500;
     }
     .nav-progress {
       position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
@@ -221,13 +230,13 @@
 
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
     .hero-name {
-      font-size: clamp(3.2rem, 9.2vw, 6rem);
+      font-size: var(--t-display);
       font-weight: 700; letter-spacing: -0.04em; line-height: 0.98;
       color: #fff;
     }
     .hero-role {
       margin-top: 1.4rem;
-      font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
       font-weight: 600; letter-spacing: -0.02em; line-height: 1.3;
       color: #fff; max-width: 26ch;
     }
@@ -241,13 +250,13 @@
     @keyframes caret { 50% { opacity: 0; } }
     .hero-edu {
       margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem;
-      list-style: none; color: var(--on-dark-muted); font-size: clamp(1rem, 1.4vw, 1.12rem);
+      list-style: none; color: var(--on-dark-muted); font-size: var(--t-body);
     }
     .hero-edu li { display: flex; align-items: baseline; gap: 0.5rem; }
     .hero-edu strong { color: var(--on-dark); font-weight: 600; }
     .hero-edu li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-dark); flex: none; transform: translateY(-2px); }
     .hero-actions { margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
-    .hero-route { margin-top: 2.4rem; font-size: 0.82rem; letter-spacing: 0.01em; color: var(--on-dark-dim); }
+    .hero-route { margin-top: 2.4rem; font-size: var(--t-micro); letter-spacing: 0.01em; color: var(--on-dark-dim); }
     .hero-route b { color: var(--on-dark-muted); font-weight: 500; }
 
     .hero-portrait {
@@ -259,12 +268,12 @@
     .hero-portrait figcaption {
       position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 0.9rem;
       background: linear-gradient(transparent, rgba(0,0,0,0.78));
-      font-size: 0.78rem; color: #d2d2d7;
+      font-size: var(--t-micro); color: #d2d2d7;
     }
     .scroll-cue {
       position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%);
       display: inline-flex; flex-direction: column; align-items: center; gap: 0.35rem;
-      font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-dim);
+      font-size: var(--t-micro); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-dim);
       min-height: 44px; padding: 0.2rem 0.8rem;
     }
     .scroll-cue svg { width: 18px; height: 18px; }
@@ -280,11 +289,11 @@
     .number:first-child { border-left: 0; padding-left: 0; }
     .number-value {
       display: block;
-      font-size: clamp(3.2rem, 8vw, 6rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1;
+      font-size: var(--t-figure); font-weight: 700; letter-spacing: -0.045em; line-height: 1;
       font-variant-numeric: tabular-nums; color: var(--text);
     }
-    .number-label { display: block; margin-top: 0.8rem; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
-    .number-source { display: block; margin-top: 0.35rem; font-size: 0.92rem; color: var(--muted); max-width: 30ch; }
+    .number-label { display: block; margin-top: 0.8rem; font-size: var(--t-body); font-weight: 600; letter-spacing: -0.01em; }
+    .number-source { display: block; margin-top: 0.35rem; font-size: var(--t-small); color: var(--muted); max-width: 30ch; }
 
     /* ============================================================
        3. WHERE I'M FROM
@@ -293,11 +302,11 @@
     .steps { display: grid; gap: clamp(3rem, 8vw, 6rem); }
     .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
     .step-text p {
-      font-size: clamp(1.3rem, 2.3vw, 1.85rem); line-height: 1.38; font-weight: 600; letter-spacing: -0.02em;
+      font-size: var(--t-lead); line-height: 1.6; font-weight: 400; letter-spacing: -0.01em; color: var(--on-dark-muted);
       color: var(--on-dark); text-wrap: pretty; transition: color .5s ease;
     }
     .step-text blockquote p { font-style: italic; font-weight: 500; }
-    .step-kicker-place { display: block; margin-bottom: 0.9rem; font-size: 0.95rem; font-weight: 600; color: var(--accent-dark); letter-spacing: 0; }
+    .step-kicker-place { display: block; margin-bottom: 0.9rem; font-size: var(--t-small); font-weight: 600; color: var(--accent-dark); letter-spacing: 0; }
     .steps-live .step:not(.is-active) .step-text p { color: var(--on-dark-dim); }
     .step-media { margin: 0; }
     .step-media img, .tile {
@@ -305,7 +314,7 @@
       box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
     }
     .step-media img { aspect-ratio: 4 / 5; object-fit: cover; }
-    .step-media figcaption { margin-top: 0.8rem; font-size: 0.9rem; color: var(--on-dark-muted); }
+    .step-media figcaption { margin-top: 0.8rem; font-size: var(--t-small); color: var(--on-dark-muted); }
     @media (min-width: 900px) {
       .step { min-height: 78vh; }
       .step-text { position: sticky; top: calc(var(--nav-h) + 22vh); }
@@ -317,16 +326,16 @@
       padding: clamp(1.6rem, 3vw, 2.4rem); overflow: hidden; position: relative;
       background: linear-gradient(160deg, #15171c 0%, #050506 100%);
     }
-    .tile-big { font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; color: #fff; }
-    .tile-meta { font-size: 1rem; color: var(--on-dark-muted); line-height: 1.5; }
+    .tile-big { font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; color: #fff; }
+    .tile-meta { font-size: var(--t-body); color: var(--on-dark-muted); line-height: 1.5; }
     .tile-meta strong { color: var(--on-dark); font-weight: 600; display: block; font-size: 1.15rem; }
-    .tile-coords { font-variant-numeric: tabular-nums; color: var(--accent-dark); font-size: 0.9rem; letter-spacing: 0.02em; }
+    .tile-coords { font-variant-numeric: tabular-nums; color: var(--accent-dark); font-size: var(--t-small); letter-spacing: 0.02em; }
     .tile-lines { position: absolute; inset: auto -10% -10% auto; width: 75%; opacity: 0.6; pointer-events: none; }
 
-    .h3-row { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.1; font-weight: 700; color: #fff; }
+    .h3-row { font-size: var(--t-h3-lg); letter-spacing: -0.03em; line-height: 1.1; font-weight: 700; color: #fff; }
 
 
-    .tile-big-sm { font-size: clamp(2.2rem, 4.4vw, 3.4rem); }
+    .tile-big-sm { font-size: clamp(2rem, 3.6vw, 2.8rem); }
     :root { --hl-dark: #9ccbff; --name-dark: #e2c58f; }
     mark.hl { background: linear-gradient(transparent 58%, rgba(0,113,227,0.13) 58%); color: inherit; font-weight: 600; padding: 0 0.08em; border-radius: 2px; }
     .dark mark.hl, .hero mark.hl { background: none; color: var(--hl-dark); padding: 0; }
@@ -339,7 +348,7 @@
     .tile-imperial .tile-bg { object-position: 0% 50%; }
     .step-quote { min-height: 0 !important; }
     .step-quote .step-text { grid-column: 1 / -1; position: static !important; max-width: 30ch; }
-    .step-quote .step-text p { font-size: clamp(1.7rem, 3.4vw, 2.6rem) !important; color: #fff !important; }
+    .step-quote .step-text p { font-size: clamp(1.7rem, 3.2vw, 2.5rem) !important; color: #fff !important; }
     .gallery { margin-top: clamp(4rem, 8vw, 6rem); }
     .gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
     .gallery-nav { display: flex; gap: 0.5rem; }
@@ -352,7 +361,7 @@
     .gallery-track li { scroll-snap-align: start; }
     .gallery-track figure { margin: 0; }
     .gallery-track img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); background: #111; }
-    .gallery-track figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--on-dark-muted); }
+    .gallery-track figcaption { margin-top: 0.7rem; font-size: var(--t-small); color: var(--on-dark-muted); }
     .facts { margin-top: clamp(4rem, 8vw, 6rem); display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 1rem; }
     .fact-card { border-radius: var(--radius); background: #121214; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); padding: 1.6rem; }
     .fact-card h3 { font-size: 1.15rem; letter-spacing: -0.01em; color: #fff; margin-bottom: 1rem; }
@@ -363,7 +372,7 @@
     .lang { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--on-dark); }
     .flag { width: 24px; height: 16px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
     .chips-static { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .chips-static li { font-size: 0.92rem; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--on-dark); }
+    .chips-static li { font-size: var(--t-small); padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--on-dark); }
 
     /* ============================================================
        4. EXPERIENCE
@@ -374,11 +383,11 @@
     .filter {
       min-height: 44px; padding: 0 1.1rem; border-radius: 999px; cursor: pointer;
       border: 1px solid var(--hairline); background: var(--surface); color: var(--text);
-      font-size: 0.95rem; font-weight: 500; transition: background-color .2s, color .2s, border-color .2s;
+      font-size: var(--t-small); font-weight: 500; transition: background-color .2s, color .2s, border-color .2s;
     }
     .filter:hover { border-color: var(--text); }
     .filter[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
-    .filter-status { margin-top: 0.8rem; font-size: 0.92rem; color: var(--muted); min-height: 1.5em; }
+    .filter-status { margin-top: 0.8rem; font-size: var(--t-small); color: var(--muted); min-height: 1.5em; }
     .reel-viewport { margin-top: 2.2rem; }
     .reel { list-style: none; display: grid; gap: 1rem; }
     .role {
@@ -389,35 +398,35 @@
     .role[hidden] { display: none; }
     .role-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
     .role-logo { width: auto; height: 40px; max-width: 120px; object-fit: contain; }
-    .role-logo-text { width: 40px; height: 40px; border-radius: 10px; background: var(--bg-alt); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-    .role-dates { font-size: 0.92rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .role-title { font-size: clamp(1.35rem, 2.2vw, 1.65rem); letter-spacing: -0.025em; line-height: 1.15; }
-    .role-org { font-size: 1rem; color: var(--muted); margin-top: -0.55rem; }
-    .badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 0.7rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 600; vertical-align: 0.2em; margin-left: 0.5rem; }
+    .role-logo-text { width: 40px; height: 40px; border-radius: 10px; background: var(--bg-alt); display: grid; place-items: center; font-size: var(--t-micro); font-weight: 700; color: var(--muted); }
+    .role-dates { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .role-title { font-size: var(--t-h3); letter-spacing: -0.025em; line-height: 1.15; }
+    .role-org { font-size: var(--t-body); color: var(--muted); margin-top: -0.55rem; }
+    .badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 0.7rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: var(--t-micro); font-weight: 600; vertical-align: 0.2em; margin-left: 0.5rem; }
     .role-result { display: flex; flex-direction: column; gap: 0.15rem; padding: 1rem 1.1rem; border-radius: var(--radius-sm); background: var(--bg-alt); }
-    .role-result b { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.035em; line-height: 1.05; font-variant-numeric: tabular-nums; }
-    .role-result span { font-size: 0.95rem; color: var(--muted); }
-    .role-body { display: grid; gap: 0.7rem; font-size: 1rem; color: var(--text); }
+    .role-result b { font-size: clamp(1.4rem, 2.2vw, 1.75rem); letter-spacing: -0.035em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .role-result span { font-size: var(--t-small); color: var(--muted); }
+    .role-body { display: grid; gap: 0.7rem; font-size: var(--t-body); color: var(--text); }
     .role-body p { max-width: 62ch; }
     .role-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.4rem; }
-    .role-tags li { font-size: 0.82rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--bg-alt); color: var(--muted); }
-    .note { font-size: 0.88rem; color: var(--muted); }
+    .role-tags li { font-size: var(--t-micro); padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--bg-alt); color: var(--muted); }
+    .note { font-size: var(--t-small); color: var(--muted); }
 
     @media (min-width: 900px) {
       .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .reel-live .reel-viewport { overflow: visible; }
       .reel-live .reel { display: flex; gap: 1.25rem; width: max-content; padding-right: var(--pad); will-change: transform; }
       .reel-live .role { width: min(640px, 44vw); flex: none; gap: 0.7rem; padding: 1.5rem 1.7rem; }
-      .reel-live .role-body { font-size: 0.96rem; line-height: 1.5; gap: 0.5rem; }
+      .reel-live .role-body { font-size: var(--t-body); line-height: 1.5; gap: 0.5rem; }
       .reel-live .role-result { padding: 0.75rem 1rem; }
-      .reel-live .role-result b { font-size: 1.6rem; }
+      .reel-live .role-result b { font-size: 1.5rem; }
       .reel-live .exp-head > div { display: flex; align-items: flex-end; gap: 2.5rem; }
       .reel-live .exp-head .h2 { flex: none; }
       .reel-live .exp-head .lede { max-width: 42ch; margin-top: 0; padding-bottom: 0.35rem; }
       .reel-live .reel { align-items: stretch; padding-right: 30vw; }
       .chapter.reel-live { padding-top: calc(var(--nav-h) + 1.75rem); padding-bottom: 2rem; }
       .reel-live .h2 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
-      .reel-live .lede { margin-top: 0.6rem; font-size: 1.05rem; }
+      .reel-live .lede { margin-top: 0.6rem; font-size: var(--t-body); }
       .reel-live .filters { margin-top: 1.1rem; }
       .reel-live .filter-status { margin-top: 0.3rem; }
       .reel-live .reel-viewport { margin-top: 0.4rem; }
@@ -432,13 +441,13 @@
       box-shadow: 0 0 0 1px var(--hairline), 0 14px 40px rgba(0,0,0,0.05);
       display: flex; flex-direction: column; gap: 0.8rem;
     }
-    .edu-flag { font-size: 0.95rem; font-weight: 600; color: var(--accent-deep); }
-    .edu-card h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.05; }
-    .edu-degree { font-size: 1.15rem; font-weight: 600; }
+    .edu-flag { font-size: var(--t-small); font-weight: 600; color: var(--accent-deep); }
+    .edu-card h3 { font-size: var(--t-h3-lg); letter-spacing: -0.035em; line-height: 1.05; }
+    .edu-degree { font-size: var(--t-body); font-weight: 600; }
     .edu-when { color: var(--muted); font-variant-numeric: tabular-nums; }
     .edu-card p.edu-note { color: var(--text); max-width: 52ch; }
     .modules { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem; }
-    .modules li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--bg-alt); color: var(--text); }
+    .modules li { font-size: var(--t-small); padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--bg-alt); color: var(--text); }
     .doc-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: auto; padding-top: 1rem; }
     .edu-more { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .edu-small { border-radius: var(--radius); background: var(--bg-alt); align-self: start; }
@@ -446,11 +455,11 @@
     .edu-small summary::-webkit-details-marker { display: none; }
     .edu-small summary:hover h3 { color: var(--accent-deep); }
     .edu-sum-text { display: grid; gap: 0.2rem; }
-    .edu-sum-meta { font-size: 0.92rem; color: var(--muted); }
+    .edu-sum-meta { font-size: var(--t-small); color: var(--muted); }
     .edu-small .chev { width: 20px; height: 20px; flex: none; color: var(--muted); transition: transform .25s var(--ease-out); }
     .edu-small[open] .chev { transform: rotate(180deg); }
-    .edu-small > p { padding: 0 1.6rem 1.5rem; font-size: 0.98rem; max-width: 62ch; }
-    .edu-small h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
+    .edu-small > p { padding: 0 1.6rem 1.5rem; font-size: var(--t-body); max-width: 62ch; }
+    .edu-small h3 { font-size: 1.2rem; letter-spacing: -0.02em; }
 
     /* ============================================================
        6. RECOGNITION
@@ -469,15 +478,15 @@
     .shot:hover img { transform: scale(1.03); }
     .shot::after {
       content: 'View'; position: absolute; right: 0.7rem; bottom: 0.7rem; padding: 0.3rem 0.7rem; border-radius: 999px;
-      background: rgba(0,0,0,0.7); color: #fff; font-size: 0.78rem; font-weight: 500; opacity: 0; transition: opacity .2s;
+      background: rgba(0,0,0,0.7); color: #fff; font-size: var(--t-micro); font-weight: 500; opacity: 0; transition: opacity .2s;
     }
     .shot:hover::after, .shot:focus-visible::after { opacity: 1; }
     .award-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
-    .award h3 { font-size: 1.35rem; letter-spacing: -0.025em; line-height: 1.15; color: #fff; }
-    .award-meta { font-size: 0.95rem; color: var(--accent-dark); font-weight: 500; }
+    .award h3 { font-size: var(--t-h3); letter-spacing: -0.025em; line-height: 1.15; color: #fff; }
+    .award-meta { font-size: var(--t-small); color: var(--accent-dark); font-weight: 500; }
     .award-meta span { color: var(--on-dark-muted); font-weight: 400; }
-    .award-text { font-size: 0.98rem; color: var(--on-dark-muted); padding-top: 0.6rem; }
-    .award-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; color: var(--accent-dark); font-size: 0.95rem; font-weight: 500; }
+    .award-text { font-size: var(--t-body); color: var(--on-dark-muted); padding-top: 0.6rem; }
+    .award-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; color: var(--accent-dark); font-size: var(--t-small); font-weight: 500; }
     .award-more summary::-webkit-details-marker { display: none; }
     .award-more summary svg { width: 15px; height: 15px; transition: transform .25s var(--ease-out); }
     .award-more[open] summary svg { transform: rotate(180deg); }
@@ -487,14 +496,14 @@
     .quote mark { background: none; color: var(--hl-dark); }
     .quote .cred { color: var(--name-dark); font-weight: 600; }
     .quote footer { padding-top: 1.1rem; border-top: 1px solid rgba(41,151,255,0.22); }
-    .quote p { font-size: clamp(1.45rem, 2.6vw, 2.05rem); line-height: 1.35; letter-spacing: -0.02em; font-weight: 600; color: #fff; text-wrap: pretty; }
-    .quote footer { margin-top: 1.1rem; font-size: 0.95rem; color: var(--on-dark-muted); }
+    .quote p { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.42; letter-spacing: -0.015em; font-weight: 500; color: #fff; text-wrap: pretty; }
+    .quote footer { margin-top: 1.1rem; font-size: var(--t-small); color: var(--on-dark-muted); }
     .quote footer strong { color: var(--name-dark); font-size: 1.15rem; font-weight: 700; display: block; margin-bottom: 0.2rem; }
 
     .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; overflow: visible; }
     .lightbox::backdrop { background: rgba(0,0,0,0.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .lightbox img { max-width: 92vw; max-height: 84vh; width: auto; border-radius: 12px; background: #111; }
-    .lightbox p { margin-top: 0.8rem; text-align: center; color: #d2d2d7; font-size: 0.95rem; }
+    .lightbox p { margin-top: 0.8rem; text-align: center; color: #d2d2d7; font-size: var(--t-small); }
     .lightbox-close {
       position: fixed; top: 1rem; right: 1rem; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
       background: rgba(255,255,255,0.14); color: #fff; display: grid; place-items: center;
@@ -512,40 +521,27 @@
     .project-media img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: contain; padding: 8% 12%; }
     .project-media.photo img { object-fit: cover; padding: 0; }
     .project-body { padding: clamp(1.6rem, 3.5vw, 2.4rem); display: flex; flex-direction: column; gap: 0.75rem; }
-    .project-type { font-size: 0.92rem; font-weight: 600; color: var(--accent-deep); }
-    .project h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.035em; line-height: 1.05; }
+    .project-type { font-size: var(--t-small); font-weight: 600; color: var(--accent-deep); }
+    .project h3 { font-size: var(--t-h3-lg); letter-spacing: -0.035em; line-height: 1.05; }
     .project-desc { max-width: 56ch; }
     .project-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .project-tags li { font-size: 0.82rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--bg-alt); color: var(--muted); }
+    .project-tags li { font-size: var(--t-micro); padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--bg-alt); color: var(--muted); }
     .project-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: auto; padding-top: 0.6rem; }
 
     /* ============================================================
        8. CONTACT
     ============================================================ */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-    .trains { margin-top: 2.2rem; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.4; font-style: italic; color: var(--on-dark); max-width: 32ch; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 46rem); }
+    .trains { margin-top: 2.2rem; font-size: var(--t-lead); line-height: 1.4; font-style: italic; color: var(--on-dark); max-width: 32ch; }
     .email-row { margin-top: 2.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
-    .email-addr { font-size: clamp(1.25rem, 2.6vw, 1.9rem); font-weight: 600; letter-spacing: -0.02em; color: #fff; word-break: break-all; }
-    .copy-btn { min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.32); background: transparent; cursor: pointer; font-size: 0.92rem; color: var(--on-dark); }
+    .email-addr { font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -0.02em; color: #fff; word-break: break-all; }
+    .copy-btn { min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.32); background: transparent; cursor: pointer; font-size: var(--t-small); color: var(--on-dark); }
     .copy-btn:hover { border-color: #fff; }
-    .copy-status { font-size: 0.9rem; color: var(--accent-dark); min-height: 1.4em; }
+    .copy-status { font-size: var(--t-small); color: var(--accent-dark); min-height: 1.4em; }
     .contact-actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
-    .now { margin-top: 2.6rem; list-style: none; display: grid; gap: 0.5rem; color: var(--on-dark-muted); font-size: 0.98rem; }
+    .now { margin-top: 2.6rem; list-style: none; display: grid; gap: 0.5rem; color: var(--on-dark-muted); font-size: var(--t-body); }
     .now b { color: var(--on-dark); font-weight: 600; }
-    .form { background: #121214; border-radius: var(--radius); padding: clamp(1.6rem, 3.5vw, 2.4rem); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); display: grid; gap: 1.1rem; }
-    .form h3 { font-size: 1.35rem; letter-spacing: -0.02em; color: #fff; }
-    .field { display: grid; gap: 0.4rem; }
-    .field label { font-size: 0.92rem; font-weight: 500; color: var(--on-dark); }
-    .field input, .field textarea {
-      width: 100%; min-height: 48px; padding: 0.75rem 0.95rem; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.22); background: #000; color: #fff; font-size: 1rem;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .field textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent-dark); box-shadow: 0 0 0 3px rgba(41,151,255,0.3); }
-    .field input::placeholder, .field textarea::placeholder { color: #8e8e93; }
-    .form-note { font-size: 0.88rem; color: var(--on-dark-muted); }
-    .footer { background: #000; color: var(--on-dark-dim); font-size: 0.88rem; padding: 2rem 0 2.4rem; border-top: 1px solid var(--hairline-dark); }
+    .footer { background: #000; color: var(--on-dark-dim); font-size: var(--t-small); padding: 2rem 0 2.4rem; border-top: 1px solid var(--hairline-dark); }
     .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
     .footer a { color: var(--on-dark-muted); display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -583,10 +579,16 @@
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
     }
     @media print {
-      .nav, .mobile-menu, .hero-stage, .scroll-cue, .filters, .form { display: none !important; }
+      .nav, .mobile-menu, .hero-stage, .scroll-cue, .filters { display: none !important; }
       .chapter, .hero { background: #fff !important; color: #000 !important; }
     }
-  </style>
+      .role-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; color: var(--accent-deep); font-size: var(--t-small); font-weight: 600; }
+    .role-more summary::-webkit-details-marker { display: none; }
+    .role-more summary svg { width: 15px; height: 15px; transition: transform .25s var(--ease-out); }
+    .role-more[open] summary svg { transform: rotate(180deg); }
+    .role-more .role-body { padding-top: 0.2rem; }
+    .step-text mark.hl { color: #fff; font-weight: 600; }
+</style>
 </head>
 
 <body>
@@ -726,7 +728,7 @@
           <div class="step">
             <div class="step-text">
               <span class="step-kicker-place">London, University of Greenwich</span>
-              <p>I moved to London to study international business at the University of Greenwich. I graduated with a <mark class="hl">First Class Honours</mark>. While I was there, I <mark class="hl">co-founded the International Business Society</mark>, was Vice-President of the Italian Society, led a real market entry for a food-tech startup, <mark class="hl">won the Global Business Simulation two years running</mark>, and delivered a full consultancy project for Enterprise Mobility.</p>
+              <p>I moved to London to study international business at the University of Greenwich and graduated with <mark class="hl">First Class Honours</mark>. While I was there, I <mark class="hl">co-founded the International Business Society</mark> and was Vice-President of the Italian Society.</p>
             </div>
             <div class="step-media" aria-hidden="true">
               <div class="tile tile-photo">
@@ -856,18 +858,6 @@
             <ul class="role-tags"><li>Quality Control</li><li>Goldsmith</li><li>Arezzo</li></ul>
           </li>
 
-          <li class="role" data-cat="early">
-            <div class="role-top">
-              <span class="role-logo-text" aria-hidden="true">LF</span>
-              <p class="role-dates">Summer 2021</p>
-            </div>
-            <h3 class="role-title">Farm Work</h3>
-            <p class="role-org">Local Farm — Arezzo, Italy</p>
-            <div class="role-result"><b>Two months</b><span>on a farm outside Arezzo before university</span></div>
-            <div class="role-body">
-              <p>Two months on a farm outside Arezzo before university. Early starts, long hours, physical work. No shortcuts. One of the most grounding things I've done. You come away <mark class="hl">understanding the real value of work</mark>.</p>
-            </div>
-          </li>
 
           <li class="role" data-cat="hospitality">
             <div class="role-top">
@@ -877,9 +867,9 @@
             <h3 class="role-title">Guest Relations</h3>
             <p class="role-org">Il Borro Relais &amp; Châteaux — Florence, Italy</p>
             <div class="role-result"><b>Up to 300 guests daily</b><span>40–80 covers per shift</span></div>
-            <div class="role-body">
+            <details class="role-more"><summary>Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="role-body">
               <p>Developed relationships with guests through front-of-house, concierge, and F&amp;B operations at a five-star Relais &amp; Châteaux estate, <mark class="hl">serving up to 300 guests daily</mark> (40–80 covers per shift) as part of a multilingual, high-pressure operations team.</p>
-            </div>
+            </div></details>
             <ul class="role-tags"><li>Guest Relations</li><li>Luxury Hospitality</li><li>Ferragamo Group</li></ul>
           </li>
 
@@ -891,10 +881,10 @@
             <h3 class="role-title">UK Market Expansion Lead</h3>
             <p class="role-org">FeedEat</p>
             <div class="role-result"><b>10 pitches → 3 clients</b><span>London restaurants converted to paying clients</span></div>
-            <div class="role-body">
+            <details class="role-more"><summary>Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="role-body">
               <p><mark class="hl">Led the UK launch of an Italian food-tech startup</mark> building digital menus for luxury restaurants, executing commercial outreach against founder-set targets of £50,000 revenue and 100 new accounts, and building the tracking dashboard and weekly reporting cadence used to monitor progress.</p>
               <p>Pitched the product to 10 target restaurants across London, <mark class="hl">converting 3 into paying clients</mark>; recorded pitches with Wispr Flow and used AI to analyse what drove purchase or rejection, informing the founders' investment priorities.</p>
-            </div>
+            </div></details>
             <ul class="role-tags"><li>Go-to-Market</li><li>Business Development</li><li>Food Tech</li></ul>
             <a class="text-link" href="https://feedeat.co.uk" target="_blank" rel="noopener">Visit FeedEat <span class="visually-hidden">(opens in a new tab)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </li>
@@ -907,10 +897,10 @@
             <h3 class="role-title">Fundraising &amp; Strategy Intern</h3>
             <p class="role-org">Female Archetypes</p>
             <div class="role-result"><b>£10,000 secured</b><span>Grant award, plus a database of 48 funding prospects</span></div>
-            <div class="role-body">
+            <details class="role-more"><summary>Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="role-body">
               <p><mark class="hl">Secured a £10,000 award</mark> for the organisation by independently leading the end-to-end grant application and proposal process, scoring each draft against a rubric built from the funder's criteria using AI.</p>
               <p>Mapped the funding landscape across VC firms, private equity funds, grant bodies, and angel investor networks, building a structured investor-targeting database of <mark class="hl">48 funding prospects</mark> underpinning the fundraising strategy.</p>
-            </div>
+            </div></details>
             <ul class="role-tags"><li>Fundraising</li><li>Grant Writing</li></ul>
           </li>
 
@@ -922,10 +912,10 @@
             <h3 class="role-title">Consulting Intern</h3>
             <p class="role-org">Blackmont Consulting</p>
             <div class="role-result"><b>₹50–52 crore</b><span>Digitalisation opportunity identified (1 crore = 10 million rupees)</span></div>
-            <div class="role-body">
+            <details class="role-more"><summary>Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="role-body">
               <p>Built a market-sizing model and ran a <mark class="hl">McKinsey 7S organisational diagnostic</mark> for an India-based specialty chemicals manufacturer, benchmarking six B2B digital platforms (using LLM-assisted data extraction verified against primary sources) and mapping the customer digital journey into a phased transformation roadmap spanning cloud, automation, and AI.</p>
               <p>Identified a <mark class="hl">₹50–52 crore digitalisation opportunity</mark> by sizing the addressable market and modelling three costed transformation scenarios, against a ₹8–10 crore pre-digital baseline.</p>
-            </div>
+            </div></details>
             <ul class="role-tags"><li>Strategy</li><li>Market Sizing</li><li>7S Diagnostic</li></ul>
           </li>
 
@@ -951,7 +941,7 @@
         <h2 class="h2" id="edu-title">Academic background</h2>
         <div class="edu-main">
           <article class="edu-card">
-            <p class="edu-flag">Current — since Sep 2026</p>
+            <p class="edu-flag">Current</p>
             <h3>Imperial College London</h3>
             <p class="edu-degree">MSc Economics and Strategy for Business</p>
             <p class="edu-when">September 2026 – Present</p>
@@ -965,8 +955,7 @@
             <h3>University of Greenwich</h3>
             <p class="edu-degree">BA International Business</p>
             <p class="edu-when">Sep 2023 – Apr 2026 · London, UK</p>
-            <p class="edu-note">Graduated with a First. Won the Global Business Simulation twice and Champions of Consultancy, and co-founded the International Business Society. Greenwich Business School.</p>
-            <div class="doc-actions">
+                        <div class="doc-actions">
               <a class="btn btn-primary" href="greenwich-degree-certificate.pdf" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
                 Degree certificate <span class="visually-hidden">(PDF, opens in a new tab)</span>
@@ -1114,7 +1103,7 @@
     <section class="chapter light" id="projects" data-theme="light" aria-labelledby="proj-title">
       <div class="wrap">
         <h2 class="h2" id="proj-title">Work I'm proud of</h2>
-        <p class="lede">Real consultancy, market entry, and a few things built from scratch.</p>
+        <p class="lede">Real consultancy, and a website built from scratch.</p>
         <div class="projects">
           <article class="project featured">
             <div class="project-media">
@@ -1131,21 +1120,7 @@
               </div>
             </div>
           </article>
-          <article class="project">
-            <div class="project-media">
-              <img src="img/project-feedeat-816.webp" width="816" height="816" alt="FeedEat logo" loading="lazy" decoding="async" data-parallax />
-            </div>
-            <div class="project-body">
-              <p class="project-type">Market Entry — 2024–26</p>
-              <h3>FeedEat — UK Launch</h3>
-              <ul class="project-tags"><li>Go-to-Market</li><li>Food Tech</li><li>B2B Sales</li></ul>
-              <p class="project-desc">Led the UK market entry for FeedEat, an Italian food-tech startup. Built the GTM strategy, commercial framework, and restaurant pipeline from scratch.</p>
-              <div class="project-actions">
-                <a class="text-link" href="https://feedeat.co.uk" target="_blank" rel="noopener">Visit FeedEat <span class="visually-hidden">(opens in a new tab)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="project">
+          <article class="project featured">
             <div class="project-media photo">
               <img src="img/project-sabrina-candi-1000.webp" width="1000" height="1148" alt="Portrait of lawyer Sabrina Candi" loading="lazy" decoding="async" data-parallax />
             </div>
@@ -1184,23 +1159,6 @@
             <li><b>Reading:</b> The Startup Equation — Steven Fisher &amp; Ja-Naé Duane</li>
           </ul>
         </div>
-        <form class="form" id="contactForm" action="mailto:c.daneloni@gmail.com" method="post" enctype="text/plain">
-          <h3>Send a message</h3>
-          <div class="field">
-            <label for="cf-name">Name</label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label for="cf-email">Your email</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="field">
-            <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Open in my email app</button>
-          <p class="form-note">This opens a pre-filled email to c.daneloni@gmail.com in your own mail app. Nothing is stored on this site.</p>
-        </form>
       </div>
     </section>
   </main>
@@ -1411,15 +1369,6 @@
         }, function () { copyStatus.textContent = 'Copy failed. Select the address instead.'; });
       });
     }
-    var form = document.getElementById('contactForm');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      var n = form.elements.name.value.trim(), m = form.elements.email.value.trim(), msg = form.elements.message.value.trim();
-      var subject = 'Hello from ' + n;
-      var body = msg + '\n\n— ' + n + ' (' + m + ')';
-      window.location.href = 'mailto:c.daneloni@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
 
     /* ---------- GSAP: counters, horizontal reel, parallax ---------- */
     function withGsap() {
