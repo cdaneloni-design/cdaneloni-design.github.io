@@ -306,8 +306,15 @@
       .route-dot { left: 50%; top: calc(var(--p) * 100%); }
     }
     .numbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
-    .number { padding: 0.5rem clamp(1rem, 3vw, 2.5rem); border-left: 1px solid var(--hairline); }
-    .number:first-child { border-left: 0; padding-left: 0; }
+    .numbers-grid { gap: 1rem; perspective: 1200px; }
+    .number { --c1: 0,113,227; --c2: 94,92,230; position: relative; padding: clamp(1.6rem, 3vw, 2.2rem); border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--hairline), 0 24px 60px -30px rgba(var(--c1),0.35); overflow: hidden; isolation: isolate; transform-style: preserve-3d; }
+    .number:nth-child(2) { --c1: 48,170,88; --c2: 0,150,170; }
+    .number:nth-child(3) { --c1: 235,120,10; --c2: 220,60,90; }
+    .number::before { content: ''; position: absolute; z-index: -1; width: 13rem; height: 13rem; right: -4rem; top: -4rem; border-radius: 50%; background: conic-gradient(from var(--spin, 0deg), rgba(var(--c1),0.0), rgba(var(--c1),0.35), rgba(var(--c2),0.35), rgba(var(--c1),0.0)); filter: blur(28px); opacity: 0.9; animation: orb 9s linear infinite; }
+    @property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @keyframes orb { to { --spin: 360deg; } }
+    .number-value { background: linear-gradient(120deg, rgb(var(--c1)) 0%, rgb(var(--c2)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @media (prefers-reduced-motion: reduce) { .number::before { animation: none; } }
     .number-value {
       display: block;
       font-size: var(--t-figure); font-weight: 700; letter-spacing: -0.045em; line-height: 1;
@@ -375,7 +382,18 @@
     .motto em { font-style: normal; color: var(--hl-dark); }
     @media (max-width: 700px) { .motto { border-radius: var(--radius); } .motto p { text-align: left; } }
     .gallery { margin-top: clamp(4rem, 8vw, 6rem); }
-    .gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+    .gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
+    .gallery-intro { max-width: 46rem; }
+    .gallery-kicker { font-size: var(--t-small); font-weight: 600; color: var(--accent-dark); margin-bottom: 0.6rem; }
+    .gallery-lede { margin-top: 0.8rem; font-size: var(--t-body); line-height: 1.6; color: var(--on-dark-muted); max-width: 60ch; }
+    .gallery-lede strong { color: #fff; font-weight: 600; }
+    .gallery-hint { display: inline-block; margin-left: 0.3rem; color: var(--hl-dark); font-weight: 500; white-space: nowrap; }
+    .bridge { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin: clamp(2.5rem, 6vw, 4rem) 0 clamp(1.5rem, 4vw, 2.5rem); color: var(--accent-dark); }
+    .bridge-line { width: 2px; height: clamp(3rem, 8vw, 5rem); border-radius: 2px; background: linear-gradient(180deg, rgba(41,151,255,0) 0%, rgba(41,151,255,0.8) 100%); }
+    .bridge svg { width: 26px; height: 26px; animation: nudge 1.8s ease-in-out infinite; }
+    @media (max-width: 700px) { .gallery-head { flex-direction: column; align-items: flex-start; } }
+    @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    @media (prefers-reduced-motion: reduce) { .bridge svg { animation: none; } }
     .gallery-nav { display: flex; gap: 0.5rem; }
     .gallery-nav[hidden] { display: none; }
     .gallery-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; cursor: pointer; display: grid; place-items: center; }
@@ -418,6 +436,18 @@
     .filter[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
     .filter-status { margin-top: 0.8rem; font-size: var(--t-small); color: var(--muted); min-height: 1.5em; }
     .reel-viewport { margin-top: 2.2rem; }
+    .reel-timeline { display: none; }
+    .reel-live .reel-timeline { --p: 0; display: block; position: relative; height: 2.6rem; margin-top: 0.6rem; }
+    .rt-track { position: absolute; left: 0; right: 0; top: 0.5rem; height: 3px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
+    .rt-fill { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--accent), #5e5ce6, #bf5af2); }
+    .rt-dot { position: absolute; top: calc(0.5rem + 1.5px); left: calc(var(--p) * 100%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--accent), 0 0 18px rgba(0,113,227,0.6); }
+    .rt-ticks { list-style: none; position: absolute; inset: 0; }
+    .rt-ticks li { position: absolute; top: 1.2rem; transform: translateX(-50%); font-size: var(--t-micro); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; transition: color .3s; }
+    .rt-ticks li::before { content: ''; position: absolute; left: 50%; top: -0.95rem; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--hairline); }
+    .rt-ticks li.on { color: var(--accent-deep); }
+    .rt-ticks li.on::before { background: var(--accent); box-shadow: none; }
+    .reel-live .reel { perspective: 1400px; }
+    .reel-live .role { transform: rotateY(var(--ry, 0deg)) scale(var(--sc, 1)); transition: box-shadow .3s; }
     .reel { list-style: none; display: grid; gap: 1rem; }
     .role {
       position: relative; background: var(--surface); border-radius: var(--radius);
@@ -469,6 +499,12 @@
       background: var(--surface); border-radius: var(--radius); align-self: start;
       box-shadow: 0 0 0 1px var(--hairline), 0 14px 40px rgba(0,0,0,0.05);
     }
+    .edu-imperial { --hue: 0,92,200; }
+    .edu-greenwich { --hue: 150,40,170; }
+    .edu-imperial, .edu-greenwich { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 0% 0%, rgba(var(--hue),0.16) 0%, rgba(var(--hue),0.04) 50%, rgba(255,255,255,0) 80%), var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--hue),0.25), 0 24px 60px -30px rgba(var(--hue),0.45); }
+    .edu-imperial::before, .edu-greenwich::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, rgb(var(--hue)), rgba(var(--hue),0.35)); }
+    .edu-imperial .edu-flag, .edu-greenwich .edu-flag { color: rgb(var(--hue)); }
+    .edu-imperial .modules li, .edu-greenwich .modules li { background: rgba(var(--hue),0.09); }
     .edu-fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.1rem); border-radius: var(--radius); }
     .edu-fold > summary::-webkit-details-marker { display: none; }
     .edu-fold > summary:hover h3 { color: var(--accent-deep); }
@@ -543,10 +579,16 @@
     .quote { padding: clamp(1.8rem, 3.5vw, 2.6rem); border-radius: var(--radius); background: linear-gradient(160deg, #0d1626 0%, #08090c 100%); box-shadow: 0 0 0 1px rgba(41,151,255,0.22); }
     .quote mark { background: none; color: var(--hl-dark); }
     .quote .cred { color: var(--name-dark); font-weight: 600; }
-    .quote footer { padding-top: 1.1rem; border-top: 1px solid rgba(41,151,255,0.22); }
     .quote p { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.42; letter-spacing: -0.015em; font-weight: 500; color: #fff; text-wrap: pretty; }
-    .quote footer { margin-top: 1.1rem; font-size: var(--t-small); color: var(--on-dark-muted); }
-    .quote footer strong { color: var(--name-dark); font-size: 1.15rem; font-weight: 700; display: block; margin-bottom: 0.2rem; }
+    .quote { margin: 0; display: flex; flex-direction: column; gap: 1.3rem; }
+    .quotes-head { grid-column: 1 / -1; margin-bottom: 0.4rem; }
+    .quotes-title { font-size: var(--t-h3-lg); letter-spacing: -0.03em; line-height: 1.1; color: #fff; }
+    .quotes-sub { margin-top: 0.4rem; font-size: var(--t-body); color: var(--on-dark-muted); }
+    .ref-who { display: flex; align-items: center; gap: 0.9rem; padding-bottom: 1.1rem; border-bottom: 1px solid rgba(41,151,255,0.22); font-size: var(--t-small); color: var(--on-dark-muted); line-height: 1.45; }
+    .ref-who strong { display: block; color: var(--name-dark); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .ref-role { display: block; }
+    .ref-avatar { flex: none; width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em; color: #1a1408; background: linear-gradient(140deg, #f1dcae, #c9a15a); }
+    .quote blockquote { position: relative; padding-left: 1.1rem; border-left: 3px solid var(--hl-dark); }
 
     .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; overflow: visible; }
     .lightbox::backdrop { background: rgba(0,0,0,0.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -618,7 +660,6 @@
     }
     @media (max-width: 640px) {
       .numbers-grid { grid-template-columns: 1fr; }
-      .number { border-left: 0; border-top: 1px solid var(--hairline); padding: 1.6rem 0; }
       .number:first-child { border-top: 0; padding-top: 0; }
       .awards, .facts { grid-template-columns: 1fr; }
       .hero-actions .btn { flex: 1 1 auto; }
@@ -821,9 +862,14 @@
           <blockquote><p>I like entering <em>unfamiliar territory</em>, figuring out <em>how things work</em>, and <em>building something</em> from there.</p></blockquote>
         </figure>
 
+        <div class="bridge" aria-hidden="true"><span class="bridge-line"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
         <div class="gallery">
           <div class="gallery-head">
-            <h3 class="h3-row" id="gallery-title">China, and the Embassy in London</h3>
+            <div class="gallery-intro">
+              <p class="gallery-kicker">Next chapter · June 2026</p>
+              <h3 class="h3-row" id="gallery-title">China, and the Embassy in London</h3>
+              <p class="gallery-lede">I was selected for the <strong>Chinese Government Mobility Programme</strong>: a fully funded two weeks at UIBE in Beijing and Shandong University in Jinan. These are moments from the trip and from the Chinese Embassy in London. <span class="gallery-hint">Swipe or use the arrows →</span></p>
+            </div>
             <div class="gallery-nav" hidden>
               <button type="button" class="gallery-btn" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
               <button type="button" class="gallery-btn" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -897,6 +943,7 @@
           <button type="button" class="filter" data-filter="early" aria-pressed="false">Early work</button>
         </div>
         <p class="filter-status" id="filterStatus" aria-live="polite"></p>
+        <div class="reel-timeline" id="reelTimeline" aria-hidden="true"><span class="rt-track"><span class="rt-fill"></span></span><span class="rt-dot"></span><ol class="rt-ticks"></ol></div>
       </div>
       <div class="reel-viewport wrap" id="reelViewport">
         <ol class="reel" id="reel">
@@ -995,7 +1042,7 @@
       <div class="wrap">
         <h2 class="h2" id="edu-title">Academic background</h2>
         <div class="edu-main">
-          <details class="edu-card edu-fold">
+          <details class="edu-card edu-fold edu-imperial">
             <summary>
               <span class="edu-sum-text"><span class="edu-flag">Current</span><h3>Imperial College London</h3><span class="edu-degree">MSc Economics and Strategy for Business</span><span class="edu-sum-meta">September 2026 – Present</span></span>
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -1008,7 +1055,7 @@
           
             </div>
           </details>
-          <details class="edu-card edu-fold">
+          <details class="edu-card edu-fold edu-greenwich">
             <summary>
               <span class="edu-sum-text"><span class="edu-flag">First Class Honours</span><h3>University of Greenwich</h3><span class="edu-degree">BA International Business</span><span class="edu-sum-meta">Sep 2023 – Apr 2026 · London, UK</span></span>
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -1053,15 +1100,18 @@
         <h2 class="h2" id="rec-title">Things that got recognised</h2>
 
         <div class="quotes">
-          <h3 class="visually-hidden">What my lecturers say</h3>
-          <blockquote class="quote">
-            <p>"I can state unequivocally that Carlo is <mark>one of the finest students I have taught throughout my career</mark>. He was, without question, <mark>the top-performing student in the class</mark>."</p>
-            <footer><strong>Dr Zheyuan Hu</strong> <span class="cred">Programme Leader, BA International Business</span> &amp; Module Leader, Greenwich Business School</footer>
-          </blockquote>
-          <blockquote class="quote">
-            <p>"Carlo was <mark>an outstanding student</mark>, highly engaged in class and inquisitive in nature. His final assignment received <mark>one of the highest scores in the class</mark>."</p>
-            <footer><strong>Dr Balint Dioszegi</strong> Lecturer in Network Science, Greenwich Business School &amp; <span class="cred">Honorary Research Fellow, Imperial College</span></footer>
-          </blockquote>
+          <div class="quotes-head">
+            <h3 class="quotes-title">What my lecturers say</h3>
+            <p class="quotes-sub">References from two of my lecturers at Greenwich Business School.</p>
+          </div>
+          <figure class="quote">
+            <figcaption class="ref-who"><span class="ref-avatar" aria-hidden="true">ZH</span><span><strong>Dr Zheyuan Hu</strong><span class="ref-role"><span class="cred">Programme Leader, BA International Business</span> &amp; Module Leader, Greenwich Business School</span></span></figcaption>
+            <blockquote><p>"I can state unequivocally that Carlo is <mark>one of the finest students I have taught throughout my career</mark>. He was, without question, <mark>the top-performing student in the class</mark>."</p></blockquote>
+          </figure>
+          <figure class="quote">
+            <figcaption class="ref-who"><span class="ref-avatar" aria-hidden="true">BD</span><span><strong>Dr Balint Dioszegi</strong><span class="ref-role">Lecturer in Network Science, Greenwich Business School &amp; <span class="cred">Honorary Research Fellow, Imperial College</span></span></span></figcaption>
+            <blockquote><p>"Carlo was <mark>an outstanding student</mark>, highly engaged in class and inquisitive in nature. His final assignment received <mark>one of the highest scores in the class</mark>."</p></blockquote>
+          </figure>
         </div>
 
         <details class="awards-drawer">
@@ -1447,6 +1497,8 @@
       gsap.registerPlugin(ST);
       if (!motionOK) return;
 
+      gsap.from('.number', { rotateY: -100, rotateX: 12, y: 40, opacity: 0, transformOrigin: '50% 50% -60px', duration: 1.3, ease: 'expo.out', stagger: 0.18,
+        scrollTrigger: { trigger: '.numbers-grid', start: 'top 85%', once: true }, clearProps: 'transform,opacity' });
       document.querySelectorAll('.number-value[data-count]').forEach(function (el) {
         var target = parseInt(el.getAttribute('data-count'), 10), prefix = el.getAttribute('data-prefix') || '';
         var o = { v: 0 };
@@ -1473,7 +1525,9 @@
           x: function () { return -dist(); }, ease: 'none',
           scrollTrigger: {
             trigger: section, start: 'top top', end: function () { return '+=' + Math.max(1, dist()); },
-            pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1
+            pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
+            onUpdate: function (self) { paintReel(self.progress); },
+            onRefresh: function (self) { buildTicks(); paintReel(self.progress); }
           }
         });
         function onFocus(e) {
@@ -1483,7 +1537,38 @@
           window.scrollTo({ top: st.start + p * (st.end - st.start), behavior: 'auto' });
         }
         reel.addEventListener('focusin', onFocus);
-        return function () { section.classList.remove('reel-live'); reel.removeEventListener('focusin', onFocus); gsap.set(reel, { clearProps: 'transform' }); };
+
+        var tl = document.getElementById('reelTimeline'), ticksEl = tl.querySelector('.rt-ticks'), tickData = [];
+        function buildTicks() {
+          if (!ticksEl) return; ticksEl.innerHTML = ''; tickData = []; var d = dist(), seen = {};
+          roles.forEach(function (r) {
+            if (r.hidden) return;
+            var m = (r.querySelector('.role-dates') || {}).textContent; m = m && m.match(/(19|20)\d\d/); if (!m) return;
+            var p = d > 0 ? Math.min(1, Math.max(0, (r.offsetLeft - 24) / d)) : 0;
+            var key = m[0] + '@' + p.toFixed(2); if (seen[key]) return; seen[key] = 1;
+            var li = document.createElement('li'); li.textContent = m[0]; li.style.left = (p * 100) + '%';
+            ticksEl.appendChild(li); tickData.push({ el: li, p: p });
+          });
+        }
+        function paintReel(p) {
+          if (!tl) return; tl.style.setProperty('--p', p.toFixed(4));
+          tickData.forEach(function (t) { t.el.classList.toggle('on', p >= t.p - 0.01); });
+          var vw = viewport.getBoundingClientRect(), mid = vw.left + vw.width / 2;
+          roles.forEach(function (r) {
+            if (r.hidden) return;
+            var b = r.getBoundingClientRect(), off = ((b.left + b.width / 2) - mid) / vw.width;
+            off = Math.max(-1, Math.min(1, off));
+            r.style.setProperty('--ry', (off * -14).toFixed(2) + 'deg');
+            r.style.setProperty('--sc', (1 - Math.abs(off) * 0.06).toFixed(3));
+          });
+        }
+        buildTicks(); paintReel(0);
+        var stT = tween.scrollTrigger;
+        var filtersEl = document.getElementById('filters');
+        function onFilter() { setTimeout(function () { buildTicks(); paintReel(stT.progress); }, 450); }
+        if (filtersEl) filtersEl.addEventListener('click', onFilter);
+
+        return function () { if (filtersEl) filtersEl.removeEventListener('click', onFilter); roles.forEach(function (r) { r.style.removeProperty('--ry'); r.style.removeProperty('--sc'); }); section.classList.remove('reel-live'); reel.removeEventListener('focusin', onFocus); gsap.set(reel, { clearProps: 'transform' }); };
       });
 
       var route = document.getElementById('route');
