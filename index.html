@@ -284,6 +284,27 @@
        2. KEY NUMBERS
     ============================================================ */
     .numbers { padding: clamp(4rem, 9vw, 7rem) 0; }
+    .route-title { font-size: var(--t-h3-lg); letter-spacing: -0.03em; line-height: 1.1; }
+    .route { --p: 1; position: relative; margin: clamp(1.6rem, 4vw, 2.6rem) 0 clamp(3.5rem, 8vw, 6rem); }
+    .route-track { position: absolute; left: 0.45rem; right: calc(25% - 1.2rem); top: 0.45rem; height: 2px; background: var(--hairline); border-radius: 2px; }
+    .route-fill { position: absolute; inset: 0; background: linear-gradient(90deg, var(--accent) 0%, #5e5ce6 100%); transform-origin: 0 50%; transform: scaleX(var(--p)); border-radius: 2px; }
+    .route-dot { position: absolute; top: 50%; left: calc(var(--p) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(0,113,227,0.15); }
+    .route-stops { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; position: relative; }
+    .route-stops li { display: grid; gap: 0.25rem; opacity: 0.35; transform: translateY(8px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+    .route-stops li.on, .route:not(.route-live) .route-stops li { opacity: 1; transform: none; }
+    .route-pin { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--hairline); margin-bottom: 0.9rem; transition: box-shadow .4s, background .4s; }
+    .route-stops li.on .route-pin, .route:not(.route-live) .route-pin { background: var(--accent); box-shadow: 0 0 0 5px rgba(0,113,227,0.14); }
+    .route-when { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .route-stops b { font-size: var(--t-h3); letter-spacing: -0.025em; line-height: 1.15; }
+    .route-what { font-size: var(--t-small); color: var(--muted); }
+    @media (max-width: 700px) {
+      .route-stops { grid-template-columns: 1fr; gap: 1.4rem; padding-left: 2rem; }
+      .route-stops li { position: relative; }
+      .route-pin { position: absolute; left: -2rem; top: 0.25rem; margin: 0; }
+      .route-track { left: 0.42rem; right: auto; top: 0.5rem; bottom: 0.5rem; width: 2px; height: auto; }
+      .route-fill { transform-origin: 50% 0; transform: scaleY(var(--p)); }
+      .route-dot { left: 50%; top: calc(var(--p) * 100%); }
+    }
     .numbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
     .number { padding: 0.5rem clamp(1rem, 3vw, 2.5rem); border-left: 1px solid var(--hairline); }
     .number:first-child { border-left: 0; padding-left: 0; }
@@ -299,7 +320,7 @@
        3. WHERE I'M FROM
     ============================================================ */
     .about-head { margin-bottom: clamp(3rem, 7vw, 5rem); }
-    .steps { display: grid; gap: clamp(3rem, 8vw, 6rem); }
+    .steps { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
     .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
     .step-text p {
       font-size: var(--t-lead); line-height: 1.6; font-weight: 400; letter-spacing: -0.01em; color: var(--on-dark-muted);
@@ -316,13 +337,14 @@
     .step-media img { aspect-ratio: 4 / 5; object-fit: cover; }
     .step-media figcaption { margin-top: 0.8rem; font-size: var(--t-small); color: var(--on-dark-muted); }
     @media (min-width: 900px) {
-      .step { min-height: 78vh; }
-      .step-text { position: sticky; top: calc(var(--nav-h) + 22vh); }
+      .step { min-height: 56vh; }
+      .step-text { position: sticky; top: calc(var(--nav-h) + 14vh); }
       .step-media { position: sticky; top: calc(var(--nav-h) + 6vh); }
-      .step-media img { max-height: 76vh; object-fit: cover; }
+      .step-media img { max-height: 58vh; object-fit: cover; }
+      .tile { max-height: 58vh; }
     }
     .tile {
-      aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: space-between;
+      aspect-ratio: 5 / 4; display: flex; flex-direction: column; justify-content: space-between;
       padding: clamp(1.6rem, 3vw, 2.4rem); overflow: hidden; position: relative;
       background: linear-gradient(160deg, #15171c 0%, #050506 100%);
     }
@@ -360,13 +382,17 @@
     .gallery-btn:hover { border-color: #fff; }
     .gallery-btn:disabled { opacity: 0.35; cursor: default; }
     .gallery-btn svg { width: 18px; height: 18px; }
-    .gallery-track { list-style: none; margin-top: 1.6rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(340px, 78vw); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 0.8rem; scrollbar-width: thin; scrollbar-color: #3a3a3c transparent; }
+    .gallery-track { list-style: none; margin-top: 1.6rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(260px, 62vw); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 0.8rem; scrollbar-width: thin; scrollbar-color: #3a3a3c transparent; }
     .gallery-track li { scroll-snap-align: start; }
     .gallery-track figure { margin: 0; }
     .gallery-track img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); background: #111; }
     .gallery-track figcaption { margin-top: 0.7rem; font-size: var(--t-small); color: var(--on-dark-muted); }
     .facts { margin-top: clamp(4rem, 8vw, 6rem); display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 1rem; }
-    .fact-card { border-radius: var(--radius); background: #121214; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); padding: 1.6rem; }
+    .fact-card { --hue: 255,255,255; border-radius: var(--radius); padding: 1.6rem; background: radial-gradient(130% 120% at 0% 0%, rgba(var(--hue),0.20) 0%, rgba(var(--hue),0.05) 45%, rgba(0,0,0,0) 75%), #0b0d12; box-shadow: inset 0 0 0 1px rgba(var(--hue),0.28), 0 24px 60px -32px rgba(var(--hue),0.45); }
+    .fact-card.fc-lang { --hue: 48,209,88; }
+    .fact-card.fc-tech { --hue: 94,92,230; }
+    .fact-card.fc-int { --hue: 255,159,10; }
+    .fact-card .chips-static li { background: rgba(var(--hue),0.14); box-shadow: inset 0 0 0 1px rgba(var(--hue),0.22); }
     .fact-card h3 { font-size: 1.15rem; letter-spacing: -0.01em; color: #fff; margin-bottom: 1rem; }
     .lang-list { list-style: none; display: grid; gap: 0.6rem; }
     .lang-list li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--hairline-dark); padding-bottom: 0.6rem; }
@@ -440,10 +466,17 @@
     ============================================================ */
     .edu-main { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .edu-card {
-      background: var(--surface); border-radius: var(--radius); padding: clamp(1.8rem, 4vw, 2.8rem);
+      background: var(--surface); border-radius: var(--radius); align-self: start;
       box-shadow: 0 0 0 1px var(--hairline), 0 14px 40px rgba(0,0,0,0.05);
-      display: flex; flex-direction: column; gap: 0.8rem;
     }
+    .edu-fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.1rem); border-radius: var(--radius); }
+    .edu-fold > summary::-webkit-details-marker { display: none; }
+    .edu-fold > summary:hover h3 { color: var(--accent-deep); }
+    .edu-fold .edu-sum-text { gap: 0.35rem; }
+    .edu-fold .chev { width: 22px; height: 22px; flex: none; color: var(--muted); transition: transform .25s var(--ease-out); }
+    .edu-fold[open] .chev { transform: rotate(180deg); }
+    .edu-fold-body { display: flex; flex-direction: column; gap: 0.8rem; padding: 0 clamp(1.5rem, 3vw, 2.1rem) clamp(1.5rem, 3vw, 2.1rem); }
+    .edu-fold-body .doc-actions { margin-top: 0; padding-top: 0.2rem; }
     .edu-flag { font-size: var(--t-small); font-weight: 600; color: var(--accent-deep); }
     .edu-card h3 { font-size: var(--t-h3-lg); letter-spacing: -0.035em; line-height: 1.05; }
     .edu-degree { font-size: var(--t-body); font-weight: 600; }
@@ -529,13 +562,16 @@
        7. PROJECTS
     ============================================================ */
     .projects { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .project { background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px var(--hairline), 0 14px 40px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
-    .project.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
-    .project-media { position: relative; overflow: hidden; background: #fff; aspect-ratio: 16 / 10; }
-    .project.featured .project-media { aspect-ratio: auto; min-height: 340px; }
+    .project { background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px var(--hairline), 0 14px 40px rgba(0,0,0,0.05); display: flex; flex-direction: column; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease-out), box-shadow .4s var(--ease-out); will-change: transform; }
+    .project:hover { box-shadow: 0 0 0 1px var(--hairline), 0 30px 70px -20px rgba(0,40,90,0.25); }
+    .project-media::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 80% at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.35), rgba(255,255,255,0) 60%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+    .project:hover .project-media::after { opacity: 1; }
+    .project-media img { transition: scale .8s var(--ease-out); }
+    .project:hover .project-media img { scale: 1.05; }
+    .project-media { position: relative; overflow: hidden; background: #fff; aspect-ratio: 16 / 8; }
     .project-media img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: contain; padding: 8% 12%; }
-    .project-media.photo img { object-fit: cover; padding: 0; }
-    .project-body { padding: clamp(1.6rem, 3.5vw, 2.4rem); display: flex; flex-direction: column; gap: 0.75rem; }
+    .project-media.photo img { object-fit: cover; object-position: 50% 22%; padding: 0; }
+    .project-body { padding: clamp(1.3rem, 2.6vw, 1.9rem); display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
     .project-type { font-size: var(--t-small); font-weight: 600; color: var(--accent-deep); }
     .project h3 { font-size: var(--t-h3-lg); letter-spacing: -0.035em; line-height: 1.05; }
     .project-desc { max-width: 56ch; }
@@ -579,8 +615,6 @@
       .step { grid-template-columns: 1fr; }
       .step-media img, .tile { aspect-ratio: 4 / 3; }
       .edu-main, .edu-more, .projects, .quotes, .contact-grid { grid-template-columns: 1fr; }
-      .project.featured { grid-template-columns: 1fr; }
-      .project.featured .project-media { min-height: 0; aspect-ratio: 16 / 10; }
     }
     @media (max-width: 640px) {
       .numbers-grid { grid-template-columns: 1fr; }
@@ -662,7 +696,6 @@
             </a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
           </div>
-          <p class="hero-route">The route so far: <b>Arezzo</b> → <b>London</b> → <b>Beijing &amp; Jinan</b> → <b>London</b></p>
         </div>
         <figure class="hero-portrait">
           <img src="img/portrait-crop-560.webp" width="560" height="700" alt="Carlo Daneloni" fetchpriority="high" decoding="async" />
@@ -677,7 +710,16 @@
     <!-- ============ 2. KEY NUMBERS ============ -->
     <section class="chapter light numbers" id="numbers" data-theme="light" aria-labelledby="numbers-title">
       <div class="wrap">
-        <h2 class="visually-hidden" id="numbers-title">Key numbers</h2>
+        <h2 class="route-title" id="numbers-title">The route so far</h2>
+        <div class="route" id="route">
+          <div class="route-track" aria-hidden="true"><span class="route-fill"></span><span class="route-dot"></span></div>
+          <ol class="route-stops">
+            <li><span class="route-pin" aria-hidden="true"></span><span class="route-when">Where I grew up</span><b>Arezzo</b><span class="route-what">Tuscany, Italy</span></li>
+            <li><span class="route-pin" aria-hidden="true"></span><span class="route-when">2023</span><b>London</b><span class="route-what">University of Greenwich</span></li>
+            <li><span class="route-pin" aria-hidden="true"></span><span class="route-when">June 2026</span><b>Beijing &amp; Jinan</b><span class="route-what">UIBE &amp; Shandong University</span></li>
+            <li><span class="route-pin" aria-hidden="true"></span><span class="route-when">Sep 2026</span><b>London</b><span class="route-what">Imperial College London</span></li>
+          </ol>
+        </div>
         <div class="numbers-grid">
           <p class="number">
             <span class="number-value" data-count="10000" data-prefix="£">£10,000</span>
@@ -808,7 +850,7 @@
         </div>
 
         <div class="facts">
-          <div class="fact-card">
+          <div class="fact-card fc-lang">
             <h3>Languages</h3>
             <ul class="lang-list">
               <li><span class="lang"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>Italian</span><span>Native</span></li>
@@ -817,7 +859,7 @@
               <li><span class="lang"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#de2910"/><polygon fill="#ffde00" points="5,2 6.18,5.6 9.8,5.6 6.9,7.8 8,11.4 5,9.2 2,11.4 3.1,7.8 0.2,5.6 3.82,5.6"/><circle cx="10" cy="2" r=".9" fill="#ffde00"/><circle cx="12" cy="4" r=".9" fill="#ffde00"/><circle cx="12" cy="7" r=".9" fill="#ffde00"/><circle cx="10" cy="9" r=".9" fill="#ffde00"/></svg>Mandarin</span><span>Basic</span></li>
             </ul>
           </div>
-          <div class="fact-card">
+          <div class="fact-card fc-tech">
             <h3>Technical skills</h3>
             <ul class="chips-static">
               <li>Excel — PivotTables, VLOOKUP, Financial Modelling</li>
@@ -826,7 +868,7 @@
               <li>Claude Code</li>
             </ul>
           </div>
-          <div class="fact-card">
+          <div class="fact-card fc-int">
             <h3>Interests</h3>
             <ul class="chips-static">
               <li>Nature</li><li>Cooking</li><li>Music</li><li>Contemporary art</li>
@@ -953,21 +995,25 @@
       <div class="wrap">
         <h2 class="h2" id="edu-title">Academic background</h2>
         <div class="edu-main">
-          <article class="edu-card">
-            <p class="edu-flag">Current</p>
-            <h3>Imperial College London</h3>
-            <p class="edu-degree">MSc Economics and Strategy for Business</p>
-            <p class="edu-when">September 2026 – Present</p>
+          <details class="edu-card edu-fold">
+            <summary>
+              <span class="edu-sum-text"><span class="edu-flag">Current</span><h3>Imperial College London</h3><span class="edu-degree">MSc Economics and Strategy for Business</span><span class="edu-sum-meta">September 2026 – Present</span></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="edu-fold-body">
             <p class="edu-note">One of the top programmes in the UK for students heading into strategy, finance, and consulting. A natural step after graduating First at Greenwich.</p>
             <ul class="modules" aria-label="Modules">
               <li>Quantitative Data Analysis</li><li>Corporate Finance</li><li>Corporate Strategy</li><li>Economics &amp; Strategy for Innovation</li><li>Financial Risk</li>
             </ul>
-          </article>
-          <article class="edu-card">
-            <p class="edu-flag">First Class Honours</p>
-            <h3>University of Greenwich</h3>
-            <p class="edu-degree">BA International Business</p>
-            <p class="edu-when">Sep 2023 – Apr 2026 · London, UK</p>
+          
+            </div>
+          </details>
+          <details class="edu-card edu-fold">
+            <summary>
+              <span class="edu-sum-text"><span class="edu-flag">First Class Honours</span><h3>University of Greenwich</h3><span class="edu-degree">BA International Business</span><span class="edu-sum-meta">Sep 2023 – Apr 2026 · London, UK</span></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="edu-fold-body">
                         <div class="doc-actions">
               <a class="btn btn-primary" href="greenwich-degree-certificate.pdf" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
@@ -978,7 +1024,9 @@
                 Transcript <span class="visually-hidden">(PDF, opens in a new tab)</span>
               </a>
             </div>
-          </article>
+          
+            </div>
+          </details>
         </div>
         <div class="edu-more">
           <details class="edu-small">
@@ -1127,7 +1175,7 @@
         <h2 class="h2" id="proj-title">Work I'm proud of</h2>
         <p class="lede">Real consultancy, and a website built from scratch.</p>
         <div class="projects">
-          <article class="project featured">
+          <article class="project">
             <div class="project-media">
               <img src="img/project-enterprise-mobility-766.webp" width="766" height="400" alt="Enterprise Mobility logo" loading="lazy" decoding="async" data-parallax />
             </div>
@@ -1142,7 +1190,7 @@
               </div>
             </div>
           </article>
-          <article class="project featured">
+          <article class="project">
             <div class="project-media photo">
               <img src="img/project-sabrina-candi-1000.webp" width="1000" height="1148" alt="Portrait of lawyer Sabrina Candi" loading="lazy" decoding="async" data-parallax />
             </div>
@@ -1437,6 +1485,35 @@
         reel.addEventListener('focusin', onFocus);
         return function () { section.classList.remove('reel-live'); reel.removeEventListener('focusin', onFocus); gsap.set(reel, { clearProps: 'transform' }); };
       });
+
+      var route = document.getElementById('route');
+      if (route) {
+        var pins = route.querySelectorAll('.route-stops li');
+        route.classList.add('route-live');
+        route.style.setProperty('--p', 0);
+        ST.create({
+          trigger: route, start: 'top 85%', end: 'bottom 45%', scrub: 0.5,
+          onUpdate: function (self) {
+            var p = self.progress; route.style.setProperty('--p', p.toFixed(3));
+            pins.forEach(function (li, i) { li.classList.toggle('on', p >= i / (pins.length - 1) - 0.02); });
+          }
+        });
+      }
+
+      gsap.from('.project', { y: 70, opacity: 0, rotateX: 8, duration: 1, ease: 'expo.out', stagger: 0.15,
+        scrollTrigger: { trigger: '.projects', start: 'top 82%', once: true }, clearProps: 'opacity,translate,rotate,transform' });
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.project').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+            card.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg');
+            card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          });
+          card.addEventListener('pointerleave', function () { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+        });
+      }
 
       document.querySelectorAll('[data-parallax]').forEach(function (img) {
         gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
