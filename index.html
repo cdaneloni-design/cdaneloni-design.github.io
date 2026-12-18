@@ -218,6 +218,36 @@
       isolation: isolate;
     }
     .hero-stage { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    /* ===== Hero: intro, spotlight, teaser strip ===== */
+    .hero { padding-bottom: 9.5rem; }
+    .hero-spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(32rem 32rem at var(--sx, 30%) var(--sy, 40%), rgba(41,151,255,0.13), rgba(0,0,0,0) 70%); }
+    .hero-name .ch { display: inline-block; will-change: transform; }
+    .hero-name .word { display: inline-block; white-space: nowrap; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: top; }
+    .hero-name .grad { background: linear-gradient(100deg, #fff 0%, #fff 40%, #9ccbff 55%, #fff 70%, #fff 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out 1.6s infinite; }
+    @keyframes sheen { 0% { background-position: 100% 0; } 45%, 100% { background-position: -50% 0; } }
+    .teaser { position: absolute; left: 0; right: 0; bottom: 4.9rem; display: flex; align-items: center; gap: 1rem; padding-left: var(--pad); }
+    .teaser-label { flex: none; font-size: var(--t-micro); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-dark); }
+    .teaser-viewport { flex: 1; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 92%, transparent); }
+    .teaser-track { list-style: none; display: flex; gap: 0.7rem; width: max-content; padding: 0.3rem 0; }
+    .motion-ok .teaser-track { animation: marquee 38s linear infinite; }
+    .teaser:hover .teaser-track, .teaser:focus-within .teaser-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .teaser-track a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 1rem; border-radius: 999px; font-size: var(--t-small); color: var(--on-dark-muted); white-space: nowrap; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s, color .2s, box-shadow .2s; }
+    .teaser-track a b { color: #fff; font-weight: 600; }
+    .teaser-track a:hover, .teaser-track a:focus-visible { color: #fff; background: rgba(41,151,255,0.18); box-shadow: inset 0 0 0 1px rgba(41,151,255,0.6); }
+    .scroll-cue { flex-direction: row; gap: 0.6rem; text-transform: none; letter-spacing: 0; font-size: var(--t-small); color: var(--on-dark-muted); bottom: 1.2rem; }
+    .mouse { width: 20px; height: 30px; border-radius: 12px; box-shadow: inset 0 0 0 1.6px currentColor; display: flex; justify-content: center; padding-top: 6px; }
+    .mouse span { width: 3px; height: 6px; border-radius: 2px; background: var(--accent-dark); }
+    .motion-ok .mouse span { animation: wheel 1.8s ease-in-out infinite; }
+    @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(9px); opacity: 0; } 100% { opacity: 0; } }
+    @media (max-width: 700px) {
+      .hero { flex-wrap: wrap; padding-bottom: 5.5rem; }
+      .teaser { position: relative; bottom: auto; width: 100%; margin-top: 2.2rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .teaser-viewport { width: 100%; }
+      .hero .scroll-cue { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-name .grad { animation: none; } }
+
     .globe-poster {
       position: absolute; width: min(78vh, 62vw); height: auto; aspect-ratio: 1;
       right: -4vw; top: 50%; transform: translateY(-50%);
@@ -603,6 +633,17 @@
     /* ============================================================
        7. PROJECTS
     ============================================================ */
+    /* ===== Section panels (divide dark-on-dark sections) ===== */
+    .panel-lift { position: relative; z-index: 1; margin-top: calc(-1 * clamp(2rem, 5vw, 3.5rem)); border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; }
+    .panel-lift::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding-top: 1px; pointer-events: none; z-index: 2;
+      background: linear-gradient(90deg, rgba(41,151,255,0) 0%, rgba(41,151,255,0.75) 30%, rgba(191,90,242,0.75) 70%, rgba(191,90,242,0) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    .panel-lift::after { content: ''; position: absolute; left: 15%; right: 15%; top: -1px; height: 90px; pointer-events: none; z-index: 1; background: radial-gradient(50% 100% at 50% 0%, rgba(41,151,255,0.22), rgba(0,0,0,0)); }
+    .showcase.panel-lift { background: linear-gradient(180deg, #0d0f17 0%, #06070b 40%, #050507 100%); }
+    #contact.panel-lift { background: radial-gradient(90% 60% at 50% 0%, #0b1730 0%, #05070d 55%, #000 100%); }
+    #contact.panel-lift::before { background: linear-gradient(90deg, rgba(48,209,88,0) 0%, rgba(41,151,255,0.8) 35%, rgba(48,209,88,0.7) 65%, rgba(48,209,88,0) 100%); }
+    .chapter-tag { display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1.1rem; font-size: var(--t-small); font-weight: 600; letter-spacing: 0.02em; color: var(--on-dark-muted); }
+    .chapter-tag::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: var(--accent-dark); }
     /* ===== PROJECTS SHOWCASE ===== */
     .showcase { overflow: hidden; background: #050507; }
     .showcase-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(40rem 30rem at var(--gx, 30%) var(--gy, 30%), rgba(41,151,255,0.16), rgba(0,0,0,0) 70%), radial-gradient(36rem 28rem at 85% 80%, rgba(191,90,242,0.12), rgba(0,0,0,0) 70%); transition: background-position .3s; }
@@ -799,9 +840,24 @@
           <img src="img/portrait-crop-560.webp" width="560" height="700" alt="Carlo Daneloni" fetchpriority="high" decoding="async" />
         </figure>
       </div>
+      <div class="hero-spot" aria-hidden="true"></div>
+      <nav class="teaser" aria-label="Highlights further down the page">
+        <p class="teaser-label">Coming up</p>
+        <div class="teaser-viewport">
+          <ul class="teaser-track">
+            <li><a href="#numbers"><b>£10,000</b> grant secured</a></li>
+            <li><a href="#about"><b>Spoke</b> at the Chinese Embassy</a></li>
+            <li><a href="#about"><b>Interviewed</b> live by CCTV</a></li>
+            <li><a href="#experience"><b>J.P. Morgan</b> · summer 2027</a></li>
+            <li><a href="#education"><b>First Class</b> Honours</a></li>
+            <li><a href="#recognition"><b>Champions</b> of Consultancy</a></li>
+            <li><a href="#projects"><b>Built</b> a law firm's website</a></li>
+          </ul>
+        </div>
+      </nav>
       <a class="scroll-cue" href="#numbers">
-        Scroll
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <span class="mouse" aria-hidden="true"><span></span></span>
+        Scroll to see the story
       </a>
     </section>
 
@@ -1277,9 +1333,10 @@
     </section>
 
     <!-- ============ 7. PROJECTS ============ -->
-    <section class="chapter dark showcase" id="projects" data-theme="dark" aria-labelledby="proj-title">
+    <section class="chapter dark showcase panel-lift" id="projects" data-theme="dark" aria-labelledby="proj-title">
       <div class="showcase-glow" aria-hidden="true"></div>
       <div class="wrap">
+        <p class="chapter-tag">Projects</p>
         <h2 class="h2" id="proj-title">Work I'm proud of</h2>
         <p class="lede">Real consultancy, and a website built from scratch.</p>
 
@@ -1336,10 +1393,11 @@
     </section>
 
     <!-- ============ 8. CONTACT ============ -->
-    <section class="chapter dark" id="contact" data-theme="dark" aria-labelledby="contact-title">
+    <section class="chapter dark panel-lift" id="contact" data-theme="dark" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div>
-          <h2 class="h2" id="contact-title">Let's talk</h2>
+          <p class="chapter-tag">Contact</p>
+        <h2 class="h2" id="contact-title">Let's talk</h2>
           <p class="lede">I'm open to conversations about strategy, consulting, investments, or anything interesting. Reach out on LinkedIn or email me directly.</p>
           <div class="email-row">
             <a class="email-addr" href="mailto:c.daneloni@gmail.com">c.daneloni@gmail.com</a>
@@ -1383,6 +1441,12 @@
     var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var motionOK = !mqReduce.matches;
     if (motionOK) root.classList.add('motion-ok');
+    (function () {
+      var tr = document.querySelector('.teaser-track'); if (!tr || !motionOK) return;
+      Array.prototype.slice.call(tr.children).forEach(function (li) {
+        var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('a').setAttribute('tabindex', '-1'); tr.appendChild(c);
+      });
+    })();
 
     /* ---------- NAV: progress, theme, active section ---------- */
     var nav = document.getElementById('nav');
@@ -1647,6 +1711,31 @@
 
         return function () { if (filtersEl) filtersEl.removeEventListener('click', onFilter); roles.forEach(function (r) { r.style.removeProperty('--ry'); r.style.removeProperty('--sc'); }); section.classList.remove('reel-live'); reel.removeEventListener('focusin', onFocus); gsap.set(reel, { clearProps: 'transform' }); };
       });
+
+      (function heroFX() {
+        var hero = document.getElementById('top'); if (!hero) return;
+        var name = hero.querySelector('.hero-name'), text = name.textContent;
+        name.setAttribute('aria-label', text);
+        name.innerHTML = text.split(' ').map(function (w) {
+          return '<span class="word" aria-hidden="true">' + w.split('').map(function (c) { return '<span class="ch">' + c + '</span>'; }).join('') + '</span>';
+        }).join(' ');
+        var intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        intro.from(name.querySelectorAll('.ch'), { yPercent: 110, rotate: 8, duration: 1.1, stagger: 0.035 })
+             .from('.hero-edu li, .hero-actions', { y: 24, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'all' }, 0.45)
+             .from('.hero-portrait', { y: 60, rotateY: -25, scale: 0.9, opacity: 0, duration: 1.4, clearProps: 'all' }, 0.2)
+             .from('.teaser', { y: 30, opacity: 0, duration: 1 }, 0.8)
+             .add(function () { name.innerHTML = '<span class="grad" aria-hidden="true">' + text + '</span>'; }, 1.6);
+        gsap.to('.hero-copy', { yPercent: -18, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+        gsap.to('.hero-portrait', { y: -90, rotate: -4, scale: 0.92, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+        if (window.matchMedia('(min-width: 701px)').matches) gsap.to('.teaser, .scroll-cue', { opacity: 0, y: 30, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '40% top', scrub: true } });
+        if (window.matchMedia('(pointer: fine)').matches) {
+          hero.addEventListener('pointermove', function (e) {
+            var r = hero.getBoundingClientRect();
+            hero.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+            hero.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+          });
+        }
+      })();
 
       var route = document.getElementById('route');
       if (route) {
