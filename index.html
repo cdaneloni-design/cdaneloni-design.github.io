@@ -346,9 +346,12 @@
     .tile-photo .tile-coords { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
     .tile-photo .tile-meta { color: #e8e8ed; }
     .tile-imperial .tile-bg { object-position: 0% 50%; }
-    .step-quote { min-height: 0 !important; }
-    .step-quote .step-text { grid-column: 1 / -1; position: static !important; max-width: 30ch; }
-    .step-quote .step-text p { font-size: clamp(1.7rem, 3.2vw, 2.5rem) !important; color: #fff !important; }
+    .motto { position: relative; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: clamp(2.4rem, 5vw, 4rem) clamp(1.6rem, 5vw, 4.5rem); border-radius: 999px; background: radial-gradient(120% 160% at 0% 50%, rgba(41,151,255,0.22) 0%, rgba(41,151,255,0.05) 45%, rgba(0,0,0,0) 70%), #0b0d12; box-shadow: inset 0 0 0 1px rgba(41,151,255,0.28), 0 30px 80px -30px rgba(41,151,255,0.35); overflow: hidden; }
+    .motto::before { content: '\201C'; position: absolute; left: clamp(0.8rem, 2.5vw, 2rem); top: 50%; transform: translateY(-58%); font-size: clamp(7rem, 14vw, 12rem); line-height: 1; font-weight: 700; color: rgba(41,151,255,0.18); pointer-events: none; }
+    .motto blockquote { position: relative; }
+    .motto p { font-size: clamp(1.45rem, 2.9vw, 2.35rem); line-height: 1.25; letter-spacing: -0.03em; font-weight: 600; color: #fff; text-wrap: balance; text-align: center; max-width: 44ch; margin: 0 auto; }
+    .motto em { font-style: normal; color: var(--hl-dark); }
+    @media (max-width: 700px) { .motto { border-radius: var(--radius); } .motto p { text-align: left; } }
     .gallery { margin-top: clamp(4rem, 8vw, 6rem); }
     .gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
     .gallery-nav { display: flex; gap: 0.5rem; }
@@ -464,7 +467,19 @@
     /* ============================================================
        6. RECOGNITION
     ============================================================ */
-    .awards { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+    .awards-drawer { border-radius: var(--radius); background: #121214; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+    .awards-drawer > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(1.4rem, 3vw, 2rem) clamp(1.4rem, 3vw, 2.2rem); border-radius: var(--radius); }
+    .awards-drawer > summary::-webkit-details-marker { display: none; }
+    .drawer-text { display: grid; gap: 0.4rem; }
+    .drawer-title { font-size: var(--t-h3-lg); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; color: #fff; }
+    .drawer-sub { font-size: var(--t-small); color: var(--on-dark-muted); max-width: 70ch; }
+    .drawer-btn { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: var(--t-small); font-weight: 600; }
+    .drawer-btn svg { width: 16px; height: 16px; transition: transform .25s var(--ease-out); }
+    .awards-drawer[open] .drawer-btn svg { transform: rotate(180deg); }
+    .awards-drawer > summary:hover .drawer-btn { background: var(--accent-deep); }
+    .awards-drawer .awards { padding: 0 clamp(0.8rem, 2vw, 1.2rem) clamp(0.8rem, 2vw, 1.2rem); }
+    @media (max-width: 700px) { .awards-drawer > summary { flex-direction: column; align-items: flex-start; } }
+    .awards { margin-top: 0.4rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
     .award {
       grid-column: span 2; background: #121214; border-radius: var(--radius); overflow: hidden;
       box-shadow: 0 0 0 1px rgba(255,255,255,0.08); display: flex; flex-direction: column;
@@ -758,13 +773,11 @@
               </div>
             </div>
           </div>
-
-          <div class="step step-quote">
-            <div class="step-text">
-              <blockquote><p>"I like entering unfamiliar territory, figuring out how things work, and building something from there."</p></blockquote>
-            </div>
-          </div>
         </div>
+
+        <figure class="motto">
+          <blockquote><p>I like entering <em>unfamiliar territory</em>, figuring out <em>how things work</em>, and <em>building something</em> from there.</p></blockquote>
+        </figure>
 
         <div class="gallery">
           <div class="gallery-head">
@@ -1003,6 +1016,14 @@
           </blockquote>
         </div>
 
+        <details class="awards-drawer">
+          <summary>
+            <span class="drawer-text">
+              <span class="drawer-title">Certificates &amp; achievements</span>
+              <span class="drawer-sub">Champions of Consultancy · Global Business Simulation, twice · Star of the Future · Chinese Government Mobility Programme · International Business Society</span>
+            </span>
+            <span class="drawer-btn">View all 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
         <div class="awards">
           <article class="award wide">
             <div class="award-shots">
@@ -1094,6 +1115,7 @@
             </div>
           </article>
         </div>
+        </details>
 
 
       </div>
